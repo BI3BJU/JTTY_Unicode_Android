@@ -20,13 +20,8 @@ import androidx.activity.OnBackPressedCallback
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.activity.compose.setContent
-import androidx.compose.animation.Crossfade
-import androidx.compose.animation.core.tween
 import androidx.compose.runtime.MutableState
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
 import androidx.core.view.WindowCompat
@@ -175,23 +170,11 @@ class ComposeMainActivity : AppCompatActivity() {
             syncNow("app-start")
         }
 
-        // Set Compose UI — splash plays once per cold start, then crossfades into the app.
+        // Set Compose UI — the in-app welcome/splash page is disabled; go straight
+        // to the main screen. The system splash (Android 12+) is left untouched.
         setContent {
             JttyAfTheme {
-                var showSplash by remember { mutableStateOf(true) }
-                Crossfade(
-                    targetState = showSplash,
-                    animationSpec = tween(durationMillis = 360),
-                    label = "splash-crossfade",
-                ) { isSplash ->
-                    if (isSplash) {
-                        radio.ks3ckc.jttyaf.ui.splash.JttyAfSplashScreen(
-                            onSplashComplete = { showSplash = false }
-                        )
-                    } else {
-                        JttyAfApp(mainViewModel)
-                    }
-                }
+                JttyAfApp(mainViewModel)
 
                 ExitConfirmDialog(
                     visible = showExitConfirm.value,

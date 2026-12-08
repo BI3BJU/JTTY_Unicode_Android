@@ -61,7 +61,7 @@ android {
         // CI passes -PVERSION_NAME_OVERRIDE derived from the git tag (v0.1.0 ->
         // "0.1.0", dev-42 -> "0.1.0-dev.42"). Local builds use the fallback.
         def ciVersionName = project.findProperty('VERSION_NAME_OVERRIDE')
-        versionName ciVersionName ?: '0.1.0.261122'
+        versionName ciVersionName ?: '0.1.0.261208'
 
         // Sentry DSN, supplied out-of-band so it never lives in committed source:
         // a -PSENTRY_DSN=… flag, a SENTRY_DSN line in ~/.gradle/gradle.properties,
