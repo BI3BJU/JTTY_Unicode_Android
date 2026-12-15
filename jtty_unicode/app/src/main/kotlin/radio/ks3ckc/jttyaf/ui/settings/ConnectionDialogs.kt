@@ -305,7 +305,7 @@ fun FlexRadioPickerDialog(
                 OutlinedTextField(
                     value = ipText,
                     onValueChange = { ipText = it },
-                    label = { Text("IP Address") },
+                    label = { Text(stringResource(R.string.settings_ip_address)) },
                     singleLine = true,
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Uri),
                     colors = DialogFieldColors(),
@@ -455,7 +455,7 @@ fun XieguRadioPickerDialog(
                 OutlinedTextField(
                     value = ipText,
                     onValueChange = { ipText = it },
-                    label = { Text("IP Address") },
+                    label = { Text(stringResource(R.string.settings_ip_address)) },
                     singleLine = true,
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Uri),
                     colors = DialogFieldColors(),
@@ -585,7 +585,7 @@ fun IcomLoginDialog(
                     GeneralVariables.icomIp = it.trim()
                     mainViewModel.databaseOpr.writeConfig("icomIp", it.trim(), null)
                 },
-                label = { Text("IP Address") },
+                label = { Text(stringResource(R.string.settings_ip_address)) },
                 singleLine = true,
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Uri),
                 colors = fieldColors,

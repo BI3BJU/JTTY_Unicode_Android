@@ -87,10 +87,22 @@ class JttyTransmitter @JvmOverloads constructor(
 
     private var onTransmitted: ((String) -> Unit)? = null
     private var onTxEnd: Runnable? = null
+    private var onTxStart: ((String) -> Unit)? = null
+    private var onTxAborted: ((String) -> Unit)? = null
 
     /** Called (worker thread) with the text once an over has played to completion. */
     fun setOnTransmitted(cb: ((String) -> Unit)?) {
         onTransmitted = cb
+    }
+
+    /** Called (worker thread) when an over starts playing. */
+    fun setOnTxStart(cb: ((String) -> Unit)?) {
+        onTxStart = cb
+    }
+
+    /** Called (worker thread) when an over was cancelled or failed before completion. */
+    fun setOnTxAborted(cb: ((String) -> Unit)?) {
+        onTxAborted = cb
     }
 
     /** Called (worker thread) after every over, completed or not. */
@@ -126,6 +138,7 @@ class JttyTransmitter @JvmOverloads constructor(
         mutableIsTransmitting.postValue(true)
         mutableTxProgress.postValue(0f)
         mutableCurrentText.postValue(plan.text)
+        onTxStart?.invoke(plan.text)
         workerRunner(Runnable { runTransmission(plan) })
         return Reject.NONE
     }
@@ -213,6 +226,12 @@ class JttyTransmitter @JvmOverloads constructor(
                     onTransmitted?.invoke(text)
                 } catch (t: Throwable) {
                     log("JTTY TX: onTransmitted threw — $t")
+                }
+            } else {
+                try {
+                    onTxAborted?.invoke(text)
+                } catch (t: Throwable) {
+                    log("JTTY TX: onTxAborted threw — $t")
                 }
             }
             try {

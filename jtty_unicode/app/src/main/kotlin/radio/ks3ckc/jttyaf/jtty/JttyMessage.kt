@@ -2,6 +2,18 @@ package radio.ks3ckc.jttyaf.jtty
 
 import java.util.Locale
 
+enum class JttyMessageStatus(val logCode: String) {
+    TxInProgress("tx_start"),
+    TxComplete("tx_done"),
+    TxAborted("tx_abort"),
+    RxInProgress("rx_start"),
+    RxComplete("rx_done"),
+    RxIncomplete("rx_missing"),
+}
+
+fun jttyStatusFromLogCode(code: String): JttyMessageStatus =
+    JttyMessageStatus.entries.firstOrNull { it.logCode == code } ?: JttyMessageStatus.RxInProgress
+
 /**
  * One line of the receive text: a JTTY message assembled from 1..16 frames (or our own
  * transmission echoed into the pane when [isOwnTx]).
@@ -30,6 +42,11 @@ data class JttyMessage(
     val isOwnTx: Boolean = false,
     /** True when the message arrived as JTTY Unicode extension frames. */
     val ext: Boolean = false,
+    /** Amateur band label at decode/transmit time, e.g. "20m". */
+    val band: String = "",
+    /** Actual operating (dial) frequency at decode/transmit time, in Hz. */
+    val dialFrequencyHz: Long = 0L,
+    val status: JttyMessageStatus = JttyMessageStatus.RxInProgress,
 ) {
     /** `HHMMSS  1500  -12  CQ K1ABC CQ` — the ALL.TXT-style one-liner. */
     fun displayLine(): String {

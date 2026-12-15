@@ -252,16 +252,20 @@
     <string name="pota_qso_age_just_now">방금</string>
     <plurals name="pota_qso_age_seconds">
         <item quantity="other">%d초 전</item>
-    </plurals>
+        <item quantity="one">%ds 전</item>
+</plurals>
     <plurals name="pota_qso_age_minutes">
         <item quantity="other">%d분 전</item>
-    </plurals>
+        <item quantity="one">%dm 전</item>
+</plurals>
     <plurals name="pota_qso_age_hours">
         <item quantity="other">%d시간 전</item>
-    </plurals>
+        <item quantity="one">%dh 전</item>
+</plurals>
     <plurals name="pota_qso_age_days">
         <item quantity="other">%d일 전</item>
-    </plurals>
+        <item quantity="one">� 전</item>
+</plurals>
     <string name="pota_qso_time_show_utc">UTC 시간 표시</string>
     <string name="pota_start_activation">운용 시작</string>
     <string name="pota_park_reference_label">공원 참조 (예: K-1234)</string>
@@ -983,4 +987,18 @@
     <string name="car_decodes_action">디코드</string>
     <string name="car_decodes_title">최근 디코드</string>
     <string name="car_no_decodes">아직 디코드 없음</string>
+    <string name="settings_about_title">JTTY 유니코드 버전</string>
+    <string name="settings_ip_address">IP 주소</string>
+    <string name="settings_antenna_label">안테나</string>
+    <string name="settings_antenna_hint">예: EFHW 40-10m</string>
+    <string name="settings_power_label">출력 (와트)</string>
+    <string name="settings_power_hint">예: 100</string>
+    <plurals name="qso_worked_before_count">
+        <item quantity="other">%1$d개의 QSO</item>
+        <item quantity="one">%1$d QSO</item>
+</plurals>
+    <plurals name="map_reach_receivers">
+        <item quantity="other">%1$d이(가) 당신의 말을 들었어요</item>
+        <item quantity="one">%1$d이(가) 당신의 말을 들었어요</item>
+</plurals>
 </resources>

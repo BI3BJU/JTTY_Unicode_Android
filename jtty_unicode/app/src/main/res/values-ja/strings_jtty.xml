@@ -11,7 +11,7 @@
     <string name="settings_jtty_echo_tx_desc">テレプリンタのように、受信ウィンドウに送信したテキストを表示する</string>
     <string name="settings_jtty_wide_search">全帯域をデコードする</string>
     <string name="settings_jtty_wide_search_desc">300 Hzから2700 Hzの間のすべてのJTTY局を印刷します。OffはRX周波数付近のみをデコードするため、バッテリーを節約します</string>
-    <string name="operate_title">JTTY</string>
+    <string name="operate_title">JTTY Unicode</string>
     <string name="operate_rx_empty">JTTYを待機中…デコードは到着次第ここに表示されます。</string>
     <string name="operate_tx_hint">メッセージを入力（最大80文字）</string>
     <string name="operate_send">送信</string>
@@ -35,4 +35,17 @@
     <string name="operate_sending">送信中</string>
     <string name="tx_status_idle">受信中</string>
     <string name="tx_rx_offset">受信/送信オフセット</string>
+    <string name="operate_copy">コピー</string>
+    <string name="operate_copy_all">すべてコピー</string>
+    <string name="operate_copied">コピーされた</string>
+    <string name="operate_col_utc">UTC</string>
+    <string name="operate_col_band">バンド</string>
+    <string name="operate_col_freq">周波数</string>
+    <string name="operate_col_status">状態</string>
+    <string name="operate_status_tx_in_progress">Tx 送信中</string>
+    <string name="operate_status_tx_complete">Tx 送信完了</string>
+    <string name="operate_status_tx_aborted">Tx 送信中止</string>
+    <string name="operate_status_rx_in_progress">Rx 受信中</string>
+    <string name="operate_status_rx_complete">Rx 受信完了</string>
+    <string name="operate_status_rx_incomplete">Rx 受信不足</string>
 </resources>

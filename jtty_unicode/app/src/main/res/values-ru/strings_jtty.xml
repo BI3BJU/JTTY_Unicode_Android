@@ -11,7 +11,7 @@
     <string name="settings_jtty_echo_tx_desc">Показывать текст, который вы отправляете, в окне приема, как телетайп</string>
     <string name="settings_jtty_wide_search">Декодировать всю полосу пропускания</string>
     <string name="settings_jtty_wide_search_desc">Печатать все станции JTTY между 300 и 2700 Гц. Выкл. декодирует только вокруг вашей частоты приема, что экономит батарею</string>
-    <string name="operate_title">JTTY</string>
+    <string name="operate_title">JTTY Unicode</string>
     <string name="operate_rx_empty">Прослушивание JTTY… Расшифровки выводятся здесь по мере поступления.</string>
     <string name="operate_tx_hint">Введите сообщение (максимум 80 символов)</string>
     <string name="operate_send">Отправить</string>
@@ -35,4 +35,17 @@
     <string name="operate_sending">Отправка</string>
     <string name="tx_status_idle">Прием</string>
     <string name="tx_rx_offset">Смещение RX/TX</string>
+    <string name="operate_copy">Копировать</string>
+    <string name="operate_copy_all">Скопировать все</string>
+    <string name="operate_copied">Скопировано</string>
+    <string name="operate_col_utc">UTC</string>
+    <string name="operate_col_band">Диапазон</string>
+    <string name="operate_col_freq">Частота</string>
+    <string name="operate_col_status">Статус</string>
+    <string name="operate_status_tx_in_progress">Tx выполняется</string>
+    <string name="operate_status_tx_complete">Tx завершён</string>
+    <string name="operate_status_tx_aborted">Tx прерван</string>
+    <string name="operate_status_rx_in_progress">Rx приём</string>
+    <string name="operate_status_rx_complete">Rx принято полностью</string>
+    <string name="operate_status_rx_incomplete">Rx принято не полностью</string>
 </resources>

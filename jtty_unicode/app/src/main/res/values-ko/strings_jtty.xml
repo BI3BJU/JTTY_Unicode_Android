@@ -11,7 +11,7 @@
     <string name="settings_jtty_echo_tx_desc">받기 창에서 전송한 텍스트를 보여주기, 마치 전신기처럼</string>
     <string name="settings_jtty_wide_search">전체 패스밴드 디코딩</string>
     <string name="settings_jtty_wide_search_desc">300Hz에서 2700Hz 사이의 모든 JTTY 스테이션을 인쇄합니다. Off는 RX 주파수 주변에서만 디코딩하므로 배터리를 절약합니다</string>
-    <string name="operate_title">JTTY</string>
+    <string name="operate_title">JTTY Unicode</string>
     <string name="operate_rx_empty">JTTY 수신 중… 디코딩된 내용이 도착하면 여기서 인쇄됩니다.</string>
     <string name="operate_tx_hint">메시지를 입력하세요 (최대 80자)</string>
     <string name="operate_send">전송</string>
@@ -35,4 +35,17 @@
     <string name="operate_sending">전송 중</string>
     <string name="tx_status_idle">수신 중</string>
     <string name="tx_rx_offset">RX/TX 오프셋</string>
+    <string name="operate_copy">복사</string>
+    <string name="operate_copy_all">모두 복사</string>
+    <string name="operate_copied">복사됨</string>
+    <string name="operate_col_utc">UTC</string>
+    <string name="operate_col_band">밴드</string>
+    <string name="operate_col_freq">주파수</string>
+    <string name="operate_col_status">상태</string>
+    <string name="operate_status_tx_in_progress">Tx 송신 중</string>
+    <string name="operate_status_tx_complete">Tx 송신 완료</string>
+    <string name="operate_status_tx_aborted">Tx 송신 중단</string>
+    <string name="operate_status_rx_in_progress">Rx 수신 중</string>
+    <string name="operate_status_rx_complete">Rx 수신 완료</string>
+    <string name="operate_status_rx_incomplete">Rx 수신 부족</string>
 </resources>

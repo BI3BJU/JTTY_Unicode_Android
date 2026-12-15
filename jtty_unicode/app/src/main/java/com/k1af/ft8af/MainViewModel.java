@@ -666,6 +666,14 @@ public class MainViewModel extends ViewModel {
             jttySignalListener.onOwnTransmission(text);
             return kotlin.Unit.INSTANCE;
         });
+        jttyTransmitter.setOnTxStart(text -> {
+            jttySignalListener.onOwnTransmissionStart(text);
+            return kotlin.Unit.INSTANCE;
+        });
+        jttyTransmitter.setOnTxAborted(text -> {
+            jttySignalListener.onOwnTransmissionAborted(text);
+            return kotlin.Unit.INSTANCE;
+        });
         // Between-cycle meter accumulator reset (ALC auto-volume) after every over.
         jttyTransmitter.setOnTxEnd(() -> {
             if (meterProtectionController != null) {
@@ -713,6 +721,13 @@ public class MainViewModel extends ViewModel {
     public void clearDecodes() {
         if (jttySignalListener != null) {
             jttySignalListener.clearMessages();
+        }
+    }
+
+    /** Clear the receive text and JTTY_Unicode.txt history. */
+    public void clearJttyHistory() {
+        if (jttySignalListener != null) {
+            jttySignalListener.clearMessagesAndHistory();
         }
     }
 

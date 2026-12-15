@@ -401,8 +401,8 @@ private fun EditOperatorDialog(
             OutlinedTextField(
                 value = antennaInput,
                 onValueChange = { antennaInput = it },
-                label = { Text("Antenna") },
-                placeholder = { Text("e.g. EFHW 40-10m", color = TextFaint) },
+                label = { Text(stringResource(R.string.settings_antenna_label)) },
+                placeholder = { Text(stringResource(R.string.settings_antenna_hint), color = TextFaint) },
                 singleLine = true,
                 colors = fieldColors,
                 textStyle = TextStyle(fontSize = 14.sp),
@@ -414,8 +414,8 @@ private fun EditOperatorDialog(
                 onValueChange = { new ->
                     if (new.text.all { it.isDigit() }) powerInput = new
                 },
-                label = { Text("Power (watts)") },
-                placeholder = { Text("e.g. 100", color = TextFaint) },
+                label = { Text(stringResource(R.string.settings_power_label)) },
+                placeholder = { Text(stringResource(R.string.settings_power_hint), color = TextFaint) },
                 singleLine = true,
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                 colors = fieldColors,

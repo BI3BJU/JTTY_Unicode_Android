@@ -970,4 +970,34 @@
     <string name="clock_sync_unknown">sem decodificações</string>
     <string name="clock_sync_cd">Clock sync: average decode offset %1$s, %2$s</string>
     <string name="clock_sync_cd_auto">Clock sync: average decode offset %1$s, %2$s, %3$s</string>
+    <string name="settings_about_title">Versão Unicode JTTY</string>
+    <string name="settings_ip_address">Endereço IP</string>
+    <string name="settings_antenna_label">Antena</string>
+    <string name="settings_antenna_hint">ex. EFHW 40-10m</string>
+    <string name="settings_power_label">Potência (watts)</string>
+    <string name="settings_power_hint">ex. 100</string>
+    <plurals name="qso_worked_before_count">
+        <item quantity="one">%1$d QSO</item>
+        <item quantity="other">%1$d QSOs</item>
+    </plurals>
+    <plurals name="pota_qso_age_seconds">
+        <item quantity="one">%ds atrás</item>
+        <item quantity="other">%ds atrás</item>
+    </plurals>
+    <plurals name="pota_qso_age_minutes">
+        <item quantity="one">%dm atrás</item>
+        <item quantity="other">%dm atrás</item>
+    </plurals>
+    <plurals name="pota_qso_age_hours">
+        <item quantity="one">%dh atrás</item>
+        <item quantity="other">%dh atrás</item>
+    </plurals>
+    <plurals name="pota_qso_age_days">
+        <item quantity="one">há �</item>
+        <item quantity="other">há �</item>
+    </plurals>
+    <plurals name="map_reach_receivers">
+        <item quantity="one">%1$d ouviu você</item>
+        <item quantity="other">%1$d ouviu você</item>
+    </plurals>
 </resources>

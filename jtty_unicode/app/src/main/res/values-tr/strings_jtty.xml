@@ -11,7 +11,7 @@
     <string name="settings_jtty_echo_tx_desc">metni alıcı penceresinde gösterin, teleprinter</string>
     <string name="settings_jtty_wide_search">gibi Tüm geçiş bandını çözün Tüm</string>
     <string name="settings_jtty_wide_search_desc">geçiş bandını 300 ile 2700 Hz arasında yazdırın. Sadece RX frekansınız civarında kapalı kod çözer, bu da pil tasarrufu sağlar</string>
-    <string name="operate_title">JTTY</string>
+    <string name="operate_title">JTTY Unicode</string>
     <string name="operate_rx_empty">JTTY dinleniyor… Gelen mesajlar burada çözülür.</string>
     <string name="operate_tx_hint">Bir mesaj yazın (en fazla 80 karakter)</string>
     <string name="operate_send">Gönder</string>
@@ -35,4 +35,17 @@
     <string name="operate_sending">Gönderiliyor</string>
     <string name="tx_status_idle">Alınıyor</string>
     <string name="tx_rx_offset">RX/TX kaydırması</string>
+    <string name="operate_copy">Kopyala</string>
+    <string name="operate_copy_all">Tümünü kopyala</string>
+    <string name="operate_copied">Kopyalandı</string>
+    <string name="operate_col_utc">UTC</string>
+    <string name="operate_col_band">Bant</string>
+    <string name="operate_col_freq">Frekans</string>
+    <string name="operate_col_status">Durum</string>
+    <string name="operate_status_tx_in_progress">Tx gönderiliyor</string>
+    <string name="operate_status_tx_complete">Tx tamamlandı</string>
+    <string name="operate_status_tx_aborted">Tx iptal edildi</string>
+    <string name="operate_status_rx_in_progress">Rx alınıyor</string>
+    <string name="operate_status_rx_complete">Rx tamamlandı</string>
+    <string name="operate_status_rx_incomplete">Rx eksik</string>
 </resources>

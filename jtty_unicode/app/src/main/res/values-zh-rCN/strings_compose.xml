@@ -209,16 +209,20 @@
     <string name="pota_qso_age_just_now">刚刚</string>
     <plurals name="pota_qso_age_seconds">
         <item quantity="other">%d秒前</item>
-    </plurals>
+        <item quantity="one">%ds 前</item>
+</plurals>
     <plurals name="pota_qso_age_minutes">
         <item quantity="other">%d分钟前</item>
-    </plurals>
+        <item quantity="one">%dm之前</item>
+</plurals>
     <plurals name="pota_qso_age_hours">
         <item quantity="other">%d小时前</item>
-    </plurals>
+        <item quantity="one">%dh 前</item>
+</plurals>
     <plurals name="pota_qso_age_days">
         <item quantity="other">%d天前</item>
-    </plurals>
+        <item quantity="one">以前</item>
+</plurals>
     <string name="pota_qso_time_show_utc">显示UTC时间</string>
     <string name="pota_start_activation">开始激活</string>
     <string name="pota_park_reference_label">公园编号（例如 K-1234）</string>
@@ -966,4 +970,18 @@
     <string name="car_decodes_action">解码</string>
     <string name="car_decodes_title">最近解码</string>
     <string name="car_no_decodes">尚无解码</string>
+    <string name="settings_about_title">JTTY Unicode 版本</string>
+    <string name="settings_ip_address">IP 地址</string>
+    <string name="settings_antenna_label">天线</string>
+    <string name="settings_antenna_hint">例如 EFHW 40-10m</string>
+    <string name="settings_power_label">功率（瓦）</string>
+    <string name="settings_power_hint">例如 100</string>
+    <plurals name="qso_worked_before_count">
+        <item quantity="other">%1$d 个 QSOs</item>
+        <item quantity="one">%1$d 次QSO</item>
+</plurals>
+    <plurals name="map_reach_receivers">
+        <item quantity="other">%1$d 听到了你</item>
+        <item quantity="one">%1$d 听到了你</item>
+</plurals>
 </resources>

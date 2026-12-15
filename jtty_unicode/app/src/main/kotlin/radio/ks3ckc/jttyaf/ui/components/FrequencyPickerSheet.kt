@@ -3,17 +3,21 @@ package radio.ks3ckc.jttyaf.ui.components
 import android.content.Context
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -23,16 +27,25 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import java.util.Locale
 import com.k1af.ft8af.GeneralVariables
 import com.k1af.ft8af.MainViewModel
 import com.k1af.ft8af.R
 import com.k1af.ft8af.database.ControlMode
 import com.k1af.ft8af.database.OperationBand
 import com.k1af.ft8af.rigs.BaseRigOperation
-import radio.ks3ckc.jttyaf.theme.*
+import radio.ks3ckc.jttyaf.theme.Accent
+import radio.ks3ckc.jttyaf.theme.AccentSoft
+import radio.ks3ckc.jttyaf.theme.BgSurface3
+import radio.ks3ckc.jttyaf.theme.GeistMonoFamily
+import radio.ks3ckc.jttyaf.theme.TextFaint
+import radio.ks3ckc.jttyaf.theme.TextPrimary
 
 /**
  * Applies a band selection (by index into [OperationBand.bandList]) to the app: updates
@@ -109,58 +122,29 @@ fun selectBandIndex(mainViewModel: MainViewModel, context: Context, index: Int) 
     }
 }
 
-private data class BandGroup(
-    val waveLength: String,
-    val primaryIndex: Int,
-    val primaryFreqHz: Long,
-    val alternates: List<Pair<Int, Long>>,
-)
-
 /**
- * Build the band model from OperationBand.bandList:
- *   - Group entries by waveLength (file order preserved).
- *   - Primary = first entry with marked == true; fall back to first entry in group.
- *   - Alternates = every other entry in the group, in file order.
+ * Windows-style JTTY band picker: one flat frequency list, plus a session-only custom
+ * frequency input row at the top. The custom row accepts absolute MHz with at most three
+ * decimal places and is applied with the IME Done (Enter) key; it is never persisted.
  */
-private fun buildBandGroups(): List<BandGroup> {
-    val order = LinkedHashMap<String, MutableList<Pair<Int, OperationBand.Band>>>()
-    for (i in 0 until OperationBand.bandList.size) {
-        val b = OperationBand.bandList[i]
-        if (GeneralVariables.isBandExcluded(b.waveLength)) continue
-        order.getOrPut(b.waveLength) { mutableListOf() }.add(i to b)
-    }
-    return order.map { (wave, entries) ->
-        val primary = entries.firstOrNull { it.second.marked } ?: entries.first()
-        val alternates = entries.filter { it.first != primary.first }
-            .map { it.first to it.second.band }
-        BandGroup(
-            waveLength = wave,
-            primaryIndex = primary.first,
-            primaryFreqHz = primary.second.band,
-            alternates = alternates,
-        )
-    }
-}
-
-internal fun formatMhz(freqHz: Long): String {
-    val mhz = freqHz / 1_000_000.0
-    return String.format(java.util.Locale.US, "%.3f", mhz)
-}
-
 @Composable
 fun FrequencyPickerSheet(
     visible: Boolean,
-    currentBandIndex: Int,
+    currentHz: Long,
     onDismiss: () -> Unit,
-    onSelect: (Int) -> Unit,
+    onSelectHz: (Long, Boolean) -> Unit,
 ) {
     JttyAfBottomSheet(visible = visible, onDismiss = onDismiss) {
-        val groups = remember(GeneralVariables.excludedBands.toSet()) { buildBandGroups() }
-        var showAlternates by remember { mutableStateOf(false) }
+        var customHz by remember { mutableStateOf(JttySessionCustomBand.hz) }
+        var input by remember { mutableStateOf("") }
+        val inputPattern = remember { Regex("""^\d{0,3}(\.\d{0,3})?$""") }
+        val submitPattern = remember { Regex("""^(\d{1,3})(?:\.(\d{0,3}))?$""") }
 
         Column(
             modifier = Modifier
                 .fillMaxWidth()
+                .heightIn(max = 520.dp)
+                .verticalScroll(rememberScrollState())
                 .padding(horizontal = 16.dp)
                 .padding(top = 8.dp, bottom = 24.dp),
         ) {
@@ -174,194 +158,92 @@ fun FrequencyPickerSheet(
                 modifier = Modifier.padding(bottom = 12.dp),
             )
 
-            BandTileGrid(
-                groups = groups,
-                currentBandIndex = currentBandIndex,
-                onTileClick = onSelect,
-            )
-
-            Spacer(modifier = Modifier.height(16.dp))
-
-            // Show / hide alternates toggle
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .clip(RoundedCornerShape(8.dp))
-                    .clickable { showAlternates = !showAlternates }
-                    .padding(vertical = 10.dp, horizontal = 4.dp),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Text(
-                    text = if (showAlternates) stringResource(R.string.freq_hide_alternates) else stringResource(R.string.freq_show_alternates),
-                    color = TextMuted,
-                    fontSize = 11.sp,
-                    fontWeight = FontWeight.SemiBold,
-                    fontFamily = GeistMonoFamily,
-                    letterSpacing = 0.08.sp,
-                )
-                Spacer(modifier = Modifier.width(6.dp))
-                Text(
-                    text = if (showAlternates) "△" else "▽",
-                    color = TextFaint,
-                    fontSize = 11.sp,
-                )
-            }
-
-            if (showAlternates) {
-                Spacer(modifier = Modifier.height(4.dp))
-                AlternatesList(
-                    groups = groups,
-                    currentBandIndex = currentBandIndex,
-                    onChipClick = onSelect,
-                )
-            }
-        }
-    }
-}
-
-@Composable
-private fun BandTileGrid(
-    groups: List<BandGroup>,
-    currentBandIndex: Int,
-    onTileClick: (Int) -> Unit,
-) {
-    val columns = 3
-    val rows = groups.chunked(columns)
-    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        for (row in rows) {
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                for (g in row) {
-                    // If an alternate within this group is the active selection,
-                    // surface that on the tile so the user doesn't have to open the
-                    // alternates list to see what's tuned. Tapping the tile still
-                    // tunes to the band's primary — that's also the "reset to
-                    // default" gesture for getting off an alternate.
-                    val selectedAlt = g.alternates.firstOrNull { it.first == currentBandIndex }
-                    val isSelected = g.primaryIndex == currentBandIndex || selectedAlt != null
-                    val displayFreqHz = selectedAlt?.second ?: g.primaryFreqHz
-                    BandTile(
-                        waveLength = g.waveLength,
-                        freqHz = displayFreqHz,
-                        isSelected = isSelected,
-                        isAlternate = selectedAlt != null,
-                        modifier = Modifier.weight(1f),
-                        onClick = { onTileClick(g.primaryIndex) },
-                    )
-                }
-                // Pad incomplete row with empty weights so tiles stay sized consistently.
-                repeat(columns - row.size) {
-                    Spacer(modifier = Modifier.weight(1f))
-                }
-            }
-        }
-    }
-}
-
-@Composable
-private fun BandTile(
-    waveLength: String,
-    freqHz: Long,
-    isSelected: Boolean,
-    isAlternate: Boolean,
-    modifier: Modifier = Modifier,
-    onClick: () -> Unit,
-) {
-    val bg = if (isSelected) AccentSoft else BgSurface3
-    val bandColor = if (isSelected) Accent else TextPrimary
-    val freqColor = if (isSelected) Accent else TextMuted
-
-    Box(
-        modifier = modifier
-            .clip(RoundedCornerShape(12.dp))
-            .background(bg)
-            .clickable { onClick() }
-            .padding(vertical = 12.dp, horizontal = 8.dp),
-        contentAlignment = Alignment.Center,
-    ) {
-        Column(horizontalAlignment = Alignment.CenterHorizontally) {
-            Text(
-                text = waveLength,
-                color = bandColor,
-                fontSize = 14.sp,
-                fontWeight = FontWeight.Bold,
-                fontFamily = GeistMonoFamily,
-            )
-            Spacer(modifier = Modifier.height(2.dp))
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                if (isAlternate) {
-                    Text(
-                        text = stringResource(R.string.freq_alt_prefix),
-                        color = freqColor,
-                        fontSize = 9.sp,
-                        fontWeight = FontWeight.SemiBold,
+            if (customHz == null) {
+                OutlinedTextField(
+                    value = input,
+                    onValueChange = { value ->
+                        if (inputPattern.matches(value)) input = value
+                    },
+                    singleLine = true,
+                    label = { Text("MHz", color = TextFaint, fontSize = 11.sp) },
+                    textStyle = TextStyle(
+                        color = TextPrimary,
                         fontFamily = GeistMonoFamily,
-                        letterSpacing = 0.08.sp,
+                        fontSize = 13.sp,
+                    ),
+                    keyboardOptions = KeyboardOptions(
+                        keyboardType = KeyboardType.Decimal,
+                        imeAction = ImeAction.Done,
+                    ),
+                    keyboardActions = KeyboardActions(onDone = {
+                        val m = submitPattern.matchEntire(input)
+                        if (m != null) {
+                            val whole = m.groupValues[1].toLong()
+                            val fractional = m.groupValues[2].padEnd(3, '0').toLong()
+                            val hz = whole * 1_000_000L + fractional * 1_000L
+                            if (hz > 0L) {
+                                JttySessionCustomBand.hz = hz
+                                customHz = hz
+                                input = ""
+                            }
+                        }
+                    }),
+                    modifier = Modifier.fillMaxWidth(),
+                )
+            } else {
+                val value = customHz!!
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clip(RoundedCornerShape(10.dp))
+                        .background(if (currentHz == value) AccentSoft else BgSurface3)
+                        .clickable { onSelectHz(value, true) }
+                        .padding(start = 12.dp, end = 4.dp, top = 2.dp, bottom = 2.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Text(
+                        text = String.format(Locale.US, "%.3f MHz", value / 1_000_000.0),
+                        color = if (currentHz == value) Accent else TextPrimary,
+                        fontFamily = GeistMonoFamily,
+                        fontSize = 13.sp,
+                        modifier = Modifier.weight(1f),
                     )
+                    TextButton(onClick = {
+                        JttySessionCustomBand.hz = null
+                        customHz = null
+                        input = ""
+                    }) {
+                        Text("×", color = TextFaint, fontSize = 16.sp)
+                    }
                 }
-                Text(
-                    text = formatMhz(freqHz),
-                    color = freqColor,
-                    fontSize = 11.sp,
-                    fontFamily = GeistMonoFamily,
-                )
             }
-        }
-    }
-}
 
-@Composable
-private fun AlternatesList(
-    groups: List<BandGroup>,
-    currentBandIndex: Int,
-    onChipClick: (Int) -> Unit,
-) {
-    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-        for (g in groups) {
-            if (g.alternates.isEmpty()) continue
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Text(
-                    text = g.waveLength,
-                    color = TextMuted,
-                    fontSize = 12.sp,
-                    fontWeight = FontWeight.SemiBold,
-                    fontFamily = GeistMonoFamily,
-                    modifier = Modifier.width(44.dp),
-                )
-                Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                    for (alt in g.alternates) {
-                        AlternateChip(
-                            label = formatMhz(alt.second),
-                            isSelected = alt.first == currentBandIndex,
-                            onClick = { onChipClick(alt.first) },
-                        )
+            Spacer(modifier = Modifier.height(10.dp))
+
+            windowsJttyBands.forEach { choice ->
+                val selected = currentHz == choice.hz
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(vertical = 2.dp)
+                        .clip(RoundedCornerShape(10.dp))
+                        .background(if (selected) AccentSoft else BgSurface3)
+                        .clickable { onSelectHz(choice.hz, false) }
+                        .padding(horizontal = 12.dp, vertical = 12.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Text(
+                        text = formatWindowsJttyBand(choice),
+                        color = if (selected) Accent else TextPrimary,
+                        fontFamily = GeistMonoFamily,
+                        fontSize = 13.sp,
+                        modifier = Modifier.weight(1f),
+                    )
+                    if (selected) {
+                        Text("●", color = Accent, fontSize = 11.sp)
                     }
                 }
             }
         }
-    }
-}
-
-@Composable
-private fun AlternateChip(
-    label: String,
-    isSelected: Boolean,
-    onClick: () -> Unit,
-) {
-    val bg = if (isSelected) AccentSoft else BgSurface3
-    val fg = if (isSelected) Accent else TextMuted
-    Box(
-        modifier = Modifier
-            .clip(RoundedCornerShape(8.dp))
-            .background(bg)
-            .clickable { onClick() }
-            .padding(horizontal = 10.dp, vertical = 6.dp),
-    ) {
-        Text(
-            text = label,
-            color = fg,
-            fontSize = 11.sp,
-            fontWeight = FontWeight.SemiBold,
-            fontFamily = GeistMonoFamily,
-        )
     }
 }

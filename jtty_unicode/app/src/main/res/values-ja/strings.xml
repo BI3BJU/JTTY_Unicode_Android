@@ -85,7 +85,7 @@
     <string name="does_not_support_recording">Bluetoothデバイスは録音に対応していません</string>
     <string name="bluetooth_headset_mode">Bluetoothヘッドセットモードに入る</string>
     <string name="bluetooth_Headset_mode_cancelled">Bluetoothヘッドセットモードを終了</string>
-    <string name="version_info">JTTYAF Ver %s\nKS3CKC\n%s</string>
+    <string name="version_info" formatted="false">JTTYAF Ver %s\nKS3CKC\n%s</string>
     <string name="exit">終了</string>
     <string name="cancel">キャンセル</string>
     <string name="exit_confirmation">本当に終了しますか？</string>
@@ -111,7 +111,7 @@
     <string name="target_callsign">Target : %s</string>
     <string name="transmission_sequence">Sequential : %d</string>
     <string name="message_count">Messages(%d)</string>
-    <string name="export_info">Please use the web browser of other devices to export from the background under the same LAN as this device.\nEnter the URL in the browser:\nhttp://%s:%d</string>
+    <string name="export_info" formatted="false">Please use the web browser of other devices to export from the background under the same LAN as this device.\nEnter the URL in the browser:\nhttp://%s:%d</string>
     <string name="minutes">%d Mins</string>
     <string name="freq_syn">ロック済み TX=RX</string>
     <string name="freq_asyn">送受信分割</string>
@@ -119,14 +119,14 @@
     <string name="not_concerned_about_CQ">CQ追跡なし</string>
     <string name="automatic_call_following">自動コール追跡済み</string>
     <string name="do_not_call_the_following_callsign">コール追跡なし</string>
-    <string name="message_count_count">Messages(%d/%d)</string>
+    <string name="message_count_count" formatted="false">Messages(%d/%d)</string>
     <string name="average_offset_seconds">Offset Avg : %.2f Sec</string>
     <string name="my_grid">Grid : %s</string>
-    <string name="tracking_receiver">Tracking receiver %s(%s)</string>
-    <string name="calling_receiver">Call receiver %s(%s)</string>
-    <string name="reply_to">Reply %s(%s)</string>
-    <string name="tracking">Tracking %s(%s)</string>
-    <string name="calling">Call %s(%s)</string>
+    <string name="tracking_receiver" formatted="false">Tracking receiver %s(%s)</string>
+    <string name="calling_receiver" formatted="false">Call receiver %s(%s)</string>
+    <string name="reply_to" formatted="false">Reply %s(%s)</string>
+    <string name="tracking" formatted="false">Tracking %s(%s)</string>
+    <string name="calling" formatted="false">Call %s(%s)</string>
     <string name="distance">%.0f km</string>
     <string name="confirmed">確認済み</string>
     <string name="unconfirmed">未確認</string>
@@ -171,7 +171,7 @@
     <string name="html_to_the_third_party">ログをエクスポート（バックアップおよびサードパーティプラットフォームへのログアップロード確認用）</string>
     <string name="html_from_jtdx_lotw">ログをエクスポート（バックアップ、サードパーティプラットフォームへのログアップロード確認、JTDXログの同期および確認用LoTW同期に使用。同期にはJTDX、LoTW、Log32、N1mmのADIデータを使用することを推奨）</string>
     <string name="html_return">戻る</string>
-    <string name="html_import_count">There are %d records in the ADI file and %d imported records . The format of %d logs is incorrect .</string>
+    <string name="html_import_count" formatted="false">There are %d records in the ADI file and %d imported records . The format of %d logs is incorrect .</string>
     <string name="html_import_failed">Import failed! %s</string>
     <string name="html_illegal_command">不正なコマンドにより、アップロードに失敗しました！</string>
     <string name="html_callsign">コールサイン</string>
@@ -266,19 +266,19 @@
     <string name="itu_completion_statistics">ITU 完了統計</string>
     <string name="count_incomplete">未完了</string>
     <string name="count_completed">完了</string>
-    <string name="count_total_itu">Total ITU : %d\nCompleted %d(%.1f%%)</string>
+    <string name="count_total_itu" formatted="false">Total ITU : %d\nCompleted %d(%.1f%%)</string>
     <string name="count_itu_completed_scale">ITU 統計</string>
     <string name="count_cqzone_completed">CQ ゾーン統計</string>
-    <string name="count_total_cqzone">Total CQ Zone : %d \n Completed : %d(%.1f%%)</string>
+    <string name="count_total_cqzone" formatted="false">Total CQ Zone : %d \n Completed : %d(%.1f%%)</string>
     <string name="count_cqzone_proportion">CQゾーン統計</string>
     <string name="dxcc_completion_statistics">DXCC統計</string>
     <string name="continent_completion_statistics">大陸統計</string>
-    <string name="count_total_dxcc">Total DXCC : %d \nCompleted : %d(%.1f%%)</string>
+    <string name="count_total_dxcc" formatted="false">Total DXCC : %d \nCompleted : %d(%.1f%%)</string>
     <string name="count_dxcc_proportion">DXCC統計</string>
-    <string name="callsign_info">Callsign:%s\nLocation:%s\nCQ zone:%d\nITU zone:%d\nContinent:%s\nLongitude and latitude:%.2f,%.2f\nTime zone:%.0f\nDxcc prefix:%s</string>
+    <string name="callsign_info" formatted="false">Callsign:%s\nLocation:%s\nCQ zone:%d\nITU zone:%d\nContinent:%s\nLongitude and latitude:%.2f,%.2f\nTime zone:%.0f\nDxcc prefix:%s</string>
     <string name="maximum_distance">Maximum distance\n\n%s</string>
     <string name="minimum_distance">Nearest distance\n\n%s</string>
-    <string name="count_distance_info">Maximum distance:%.0f %s (%s)\nNearest distance:%.0f %s (%s)</string>
+    <string name="count_distance_info" formatted="false">Maximum distance:%.0f %s (%s)\nNearest distance:%.0f %s (%s)</string>
     <string name="distance_statistics">距離統計</string>
     <string name="dxcc_image">dxcc</string>
     <string name="cqzone">cq ゾーン</string>
@@ -297,7 +297,7 @@
     <string name="xiegu_connect_failed">XieguRadio %s connect failed !</string>
     <string name="init_flex_operation">%s  is initializing the operation .</string>
     <string name="html_max_message_cache">キャッシュされたメッセージの最大数</string>
-    <string name="instruction_failed">The instruction %s failed to execute . message : %s</string>
+    <string name="instruction_failed" formatted="false">The instruction %s failed to execute . message : %s</string>
     <string name="instruction_success">The instruction %s was executed successfully .</string>
     <string name="flex_ip_addr">Ip</string>
     <string name="pl_input_flex_ip">IPアドレスを入力してください</string>
@@ -315,7 +315,7 @@
     <string name="show_password">パスワードの表示</string>
     <string name="connect_icom_ip">Connect ICom Radio %s …</string>
     <string name="connect_xiegu_ip">Connect XIEGU Radio %s …</string>
-    <string name="network_exception">%s : Network transmission exception : %s</string>
+    <string name="network_exception" formatted="false">%s : Network transmission exception : %s</string>
     <string name="login_succeed">ログイン成功！</string>
     <string name="civ_address_ambiguous_hint">CI-V address is 0x%1$02X but the %2$s default is 0x%3$02X. If the rig uses the default, re-select it under Settings › Radio.</string>
     <string name="loging_failed">ログイン失敗、ユーザー名またはパスワードが無効です。</string>
@@ -472,7 +472,7 @@
     <string name="xiegu_atu_off">ATUオフ</string>
     <string name="xiegu_band_str">Band : %s</string>
     <string name="alc_low_alert">警告！ALCが低すぎます。</string>
-    <string name="xiegu_meter_info">S.Meter: %.1f dBm\nSWR: %s\nALC: %.1f\nVolt: %.1fV\nTX power: %.1f W\nMax tx power: %.1f\nTX volume:%d%%</string>
+    <string name="xiegu_meter_info" formatted="false">S.Meter: %.1f dBm\nSWR: %s\nALC: %.1f\nVolt: %.1fV\nTX power: %.1f W\nMax tx power: %.1f\nTX volume:%d%%</string>
     <string name="serial_connect_no_access">シリアルポートに接続できません。USBデバイスにアクセスできるか確認してください！</string>
     <string name="serial_connect_failed">シリアルポートのオープンに失敗しました！</string>
     <string name="serial_no_driver">シリアルポートに接続できません。シリアルポートが見つかりません！</string>

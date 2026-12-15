@@ -980,4 +980,18 @@
     <string name="car_decodes_action">Decodifiche</string>
     <string name="car_decodes_title">Decodifiche recenti</string>
     <string name="car_no_decodes">Nessuna decodifica ancora</string>
+    <string name="settings_about_title">Versione Unicode JTTY</string>
+    <string name="settings_ip_address">Indirizzo IP</string>
+    <string name="settings_antenna_label">Antenna</string>
+    <string name="settings_antenna_hint">es. EFHW 40-10m</string>
+    <string name="settings_power_label">Potenza (watt)</string>
+    <string name="settings_power_hint">es. 100</string>
+    <plurals name="qso_worked_before_count">
+        <item quantity="one">%1$d QSO</item>
+        <item quantity="other">%1$d QSO</item>
+    </plurals>
+    <plurals name="map_reach_receivers">
+        <item quantity="one">%1$d ti ha sentito</item>
+        <item quantity="other">%1$d ti ha sentito</item>
+    </plurals>
 </resources>

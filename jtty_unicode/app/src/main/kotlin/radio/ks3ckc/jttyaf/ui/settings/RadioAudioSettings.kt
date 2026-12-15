@@ -61,7 +61,8 @@ import radio.ks3ckc.jttyaf.ui.components.IntSlider
 import radio.ks3ckc.jttyaf.ui.components.GlassCard
 import radio.ks3ckc.jttyaf.ui.components.SettingsRow
 import radio.ks3ckc.jttyaf.ui.components.Toggle
-import radio.ks3ckc.jttyaf.ui.components.selectBandIndex
+import radio.ks3ckc.jttyaf.ui.components.FrequencyPickerSheet
+import radio.ks3ckc.jttyaf.ui.components.selectJttyBandHz
 
 /**
  * Radio & audio settings: rig model, control/connection mode, baud rate, band &
@@ -383,43 +384,15 @@ fun RadioAudioSettings(
     }
 
     // -- Band & Frequency Picker --
-    if (showBandPicker) {
-        // Only show bands the user hasn't hidden. visibleIndices maps the dialog's
-        // row position back to the real OperationBand.bandList index.
-        val visibleIndices = OperationBand.getVisibleBandIndices()
-        val bandItems = visibleIndices.map { i -> OperationBand.getBandInfo(i) }
-        // Highlight the active band if it's still visible; otherwise no selection.
-        val selectedIndex = visibleIndices.indexOf(GeneralVariables.bandListIndex)
-        ListPickerDialog(
-            title = stringResource(R.string.settings_band_frequency),
-            items = bandItems,
-            selectedIndex = selectedIndex,
-            onDismiss = { showBandPicker = false },
-            onSelect = { position ->
-                showBandPicker = false
-                selectBandIndex(mainViewModel, context, visibleIndices[position])
-            },
-        )
-    }
-
-    // -- Enabled Bands (per-band visibility toggles) --
-    if (showEnabledBands) {
-        BandToggleDialog(
-            excludedBands = excludedBands,
-            onDismiss = { showEnabledBands = false },
-            onToggle = { waveLength, enabled ->
-                val updated = excludedBands.toMutableSet()
-                if (enabled) updated.remove(waveLength) else updated.add(waveLength)
-                // Never let the user hide every band; at least one must remain.
-                if (updated.size >= OperationBand.getAllWaveLengths().size) return@BandToggleDialog
-                excludedBands = updated
-                GeneralVariables.excludedBands = java.util.HashSet(updated)
-                mainViewModel.databaseOpr.writeConfig(
-                    "excludedBands", GeneralVariables.excludedBandsToCsv(), null,
-                )
-            },
-        )
-    }
+    FrequencyPickerSheet(
+        visible = showBandPicker,
+        currentHz = GeneralVariables.band,
+        onDismiss = { showBandPicker = false },
+        onSelectHz = { hz, isCustom ->
+            showBandPicker = false
+            selectJttyBandHz(mainViewModel, context, hz, isCustom)
+        },
+    )
 
     // -- Audio Frequency Editor --
     if (showAudioFreq) {
@@ -627,19 +600,6 @@ fun RadioAudioSettings(
                         showChevron = true,
                         onClick = { showBandPicker = true },
                     )
-                    SectionDivider()
-                    run {
-                        val total = OperationBand.getAllWaveLengths().size
-                        SettingsRow(
-                            label = stringResource(R.string.settings_enabled_bands),
-                            value = stringResource(
-                                R.string.settings_bands_enabled_format,
-                                total - excludedBands.size, total,
-                            ),
-                            showChevron = true,
-                            onClick = { showEnabledBands = true },
-                        )
-                    }
                     SectionDivider()
                     SettingsRow(
                         label = stringResource(R.string.settings_audio_frequency),

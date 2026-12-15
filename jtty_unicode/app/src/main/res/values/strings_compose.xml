@@ -1097,4 +1097,12 @@
     <string name="car_decodes_title">Recent decodes</string>
     <string name="car_no_decodes">No decodes yet</string>
 
+    <!-- About / settings literals moved out of Compose code for translation. -->
+    <string name="settings_about_title">JTTY Unicode version</string>
+    <string name="settings_ip_address">IP Address</string>
+    <string name="settings_antenna_label">Antenna</string>
+    <string name="settings_antenna_hint">e.g. EFHW 40-10m</string>
+    <string name="settings_power_label">Power (watts)</string>
+    <string name="settings_power_hint">e.g. 100</string>
+
 </resources>

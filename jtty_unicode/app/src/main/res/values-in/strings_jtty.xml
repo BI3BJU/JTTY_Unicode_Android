@@ -11,7 +11,7 @@
     <string name="settings_jtty_echo_tx_desc">Tampilkan teks yang Anda kirim di jendela penerima, seperti mesin teleprinter</string>
     <string name="settings_jtty_wide_search">Dekode seluruh jalur lebar</string>
     <string name="settings_jtty_wide_search_desc">Cetak setiap stasiun JTTY antara 300 dan 2700 Hz. Off hanya mendekode di sekitar frekuensi RX Anda, yang menghemat baterai</string>
-    <string name="operate_title">JTTY</string>
+    <string name="operate_title">JTTY Unicode</string>
     <string name="operate_rx_empty">Mendengarkan JTTY… Dekode dicetak di sini saat mereka datang.</string>
     <string name="operate_tx_hint">Ketik pesan (maks 80 karakter)</string>
     <string name="operate_send">Kirim</string>
@@ -35,4 +35,17 @@
     <string name="operate_sending">Mengirim</string>
     <string name="tx_status_idle">Menerima</string>
     <string name="tx_rx_offset">Offset RX/TX</string>
+    <string name="operate_copy">Salin</string>
+    <string name="operate_copy_all">Salin semua</string>
+    <string name="operate_copied">Disalin</string>
+    <string name="operate_col_utc">UTC</string>
+    <string name="operate_col_band">Pita</string>
+    <string name="operate_col_freq">Frekuensi</string>
+    <string name="operate_col_status">Status</string>
+    <string name="operate_status_tx_in_progress">Tx berjalan</string>
+    <string name="operate_status_tx_complete">Tx selesai</string>
+    <string name="operate_status_tx_aborted">Tx dibatalkan</string>
+    <string name="operate_status_rx_in_progress">Rx berjalan</string>
+    <string name="operate_status_rx_complete">Rx selesai</string>
+    <string name="operate_status_rx_incomplete">Rx tidak lengkap</string>
 </resources>

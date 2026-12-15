@@ -11,7 +11,7 @@
     <string name="settings_jtty_echo_tx_desc">Mostrar el texto que envías en la ventana de recepción, como una teleimpresora</string>
     <string name="settings_jtty_wide_search">Decodificar todo el ancho de banda</string>
     <string name="settings_jtty_wide_search_desc">Imprime todas las estaciones JTTY entre 300 y 2700 Hz. Off decodifica solo alrededor de tu frecuencia RX, lo que ahorra batería</string>
-    <string name="operate_title">JTTY</string>
+    <string name="operate_title">JTTY Unicode</string>
     <string name="operate_rx_empty">Escuchando JTTY… Las decodificaciones se imprimen aquí a medida que llegan.</string>
     <string name="operate_tx_hint">Escribe un mensaje (máx. 80 caracteres)</string>
     <string name="operate_send">Enviar</string>
@@ -35,4 +35,17 @@
     <string name="operate_sending">Enviando</string>
     <string name="tx_status_idle">Recibiendo</string>
     <string name="tx_rx_offset">Desfase RX/TX</string>
+    <string name="operate_copy">Copiar</string>
+    <string name="operate_copy_all">Copiar todo</string>
+    <string name="operate_copied">Copiado</string>
+    <string name="operate_col_utc">UTC</string>
+    <string name="operate_col_band">Banda</string>
+    <string name="operate_col_freq">Frecuencia</string>
+    <string name="operate_col_status">Estado</string>
+    <string name="operate_status_tx_in_progress">Tx en curso</string>
+    <string name="operate_status_tx_complete">Tx completado</string>
+    <string name="operate_status_tx_aborted">Tx abortado</string>
+    <string name="operate_status_rx_in_progress">Rx en curso</string>
+    <string name="operate_status_rx_complete">Rx completo</string>
+    <string name="operate_status_rx_incomplete">Rx incompleto</string>
 </resources>

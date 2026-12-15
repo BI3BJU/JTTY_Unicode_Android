@@ -987,4 +987,18 @@
     <string name="car_decodes_action">Decoderingen</string>
     <string name="car_decodes_title">Recente decoderingen</string>
     <string name="car_no_decodes">Nog geen decoderingen</string>
+    <string name="settings_about_title">JTTY Unicode-versie</string>
+    <string name="settings_ip_address">IP-adres</string>
+    <string name="settings_antenna_label">Antenne</string>
+    <string name="settings_antenna_hint">bijv. EFHW 40-10m</string>
+    <string name="settings_power_label">Vermogen (watt)</string>
+    <string name="settings_power_hint">bijv. 100</string>
+    <plurals name="qso_worked_before_count">
+        <item quantity="one">%1$d QSO</item>
+        <item quantity="other">%1$d QSOs</item>
+    </plurals>
+    <plurals name="map_reach_receivers">
+        <item quantity="one">%1$d hoorde je</item>
+        <item quantity="other">%1$d hoorde je</item>
+    </plurals>
 </resources>

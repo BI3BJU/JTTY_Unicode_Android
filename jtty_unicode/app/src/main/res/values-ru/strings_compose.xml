@@ -978,4 +978,22 @@
     <string name="car_decodes_action">Декоды</string>
     <string name="car_decodes_title">Последние декоды</string>
     <string name="car_no_decodes">Декодов пока нет</string>
+    <string name="settings_about_title">Версия JTTY Unicode</string>
+    <string name="settings_ip_address">IP адрес</string>
+    <string name="settings_antenna_label">Антенна</string>
+    <string name="settings_antenna_hint">например EFHW 40-10м</string>
+    <string name="settings_power_label">Мощность (ватт)</string>
+    <string name="settings_power_hint">например 100</string>
+    <plurals name="qso_worked_before_count">
+        <item quantity="one">%1$d QSO</item>
+        <item quantity="few">%1$d QSO</item>
+        <item quantity="many">%1$d QSO</item>
+        <item quantity="other">%1$d QSO</item>
+    </plurals>
+    <plurals name="map_reach_receivers">
+        <item quantity="one">%1$d услышал вас</item>
+        <item quantity="few">%1$d услышал вас</item>
+        <item quantity="many">%1$d услышал вас</item>
+        <item quantity="other">%1$d услышал вас</item>
+    </plurals>
 </resources>

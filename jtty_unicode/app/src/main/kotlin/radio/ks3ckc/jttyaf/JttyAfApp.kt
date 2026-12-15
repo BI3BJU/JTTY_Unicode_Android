@@ -41,7 +41,7 @@ import radio.ks3ckc.jttyaf.ui.components.TabBar
 import radio.ks3ckc.jttyaf.ui.components.TransmitGlow
 import radio.ks3ckc.jttyaf.ui.components.TxStrip
 import radio.ks3ckc.jttyaf.ui.components.formatMhz
-import radio.ks3ckc.jttyaf.ui.components.selectBandIndex
+import radio.ks3ckc.jttyaf.ui.components.selectJttyBandHz
 import radio.ks3ckc.jttyaf.ui.components.shouldShowCatChip
 import radio.ks3ckc.jttyaf.ui.logbook.LogbookScreen
 import radio.ks3ckc.jttyaf.ui.operate.OperateScreen
@@ -234,10 +234,10 @@ fun JttyAfApp(mainViewModel: MainViewModel) {
         // tab bar and TxStrip.
         FrequencyPickerSheet(
             visible = showFrequencyPicker,
-            currentBandIndex = bandIndex,
+            currentHz = GeneralVariables.band,
             onDismiss = { showFrequencyPicker = false },
-            onSelect = { idx ->
-                selectBandIndex(mainViewModel, context, idx)
+            onSelectHz = { hz, isCustom ->
+                selectJttyBandHz(mainViewModel, context, hz, isCustom)
                 showFrequencyPicker = false
             },
         )

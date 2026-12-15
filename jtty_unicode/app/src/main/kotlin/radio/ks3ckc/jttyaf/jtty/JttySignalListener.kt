@@ -23,8 +23,8 @@ import java.util.concurrent.atomic.AtomicLong
  * into messages ([JttyMessageAssembler]) and publishes [messages]. On overflow the OLDEST
  * buffer is dropped (live print cares about fresh audio) and the drop is logged.
  *
- * Received and transmitted text is also appended to `jtty_all.txt` in the app's external
- * files directory, WSJT-X ALL.TXT style.
+ * Received and transmitted text is also appended to `JTTY_Unicode.txt` in the app's external
+ * files directory in the Windows-compatible format.
  */
 class JttySignalListener @JvmOverloads constructor(
     private val codec: JttyCodec,
@@ -33,7 +33,7 @@ class JttySignalListener @JvmOverloads constructor(
     private val log: (String) -> Unit = { GeneralVariables.fileLog(it) },
     private val clock: () -> Long = { UtcTimer.getSystemTime() },
     private val allTxtFile: () -> File? = {
-        GeneralVariables.getMainContext()?.getExternalFilesDir(null)?.let { File(it, "jtty_all.txt") }
+        GeneralVariables.getMainContext()?.getExternalFilesDir(null)?.let { File(it, "JTTY_Unicode.txt") }
     },
 ) {
 
@@ -44,12 +44,15 @@ class JttySignalListener @JvmOverloads constructor(
 
     private val rows = ArrayList<JttyMessage>()
     private val rowsLock = Any()
+    private val loggedIds = java.util.concurrent.ConcurrentHashMap.newKeySet<Long>()
 
     private val queue = ArrayBlockingQueue<FloatArray>(queueCapacity)
     private val enabled = AtomicBoolean(true)
     private val running = AtomicBoolean(false)
     private val dropped = AtomicLong(0)
     private val frameCount = AtomicInteger(0)
+    /** True while our transmitter is on the air: RX decoding is paused. */
+    private val rxPaused = AtomicBoolean(false)
 
     /** Serializes every receiver call (decode thread vs settings changes). */
     private val receiverLock = Any()
@@ -71,8 +74,65 @@ class JttySignalListener @JvmOverloads constructor(
     private var appliedWide = false
     private var nextOwnId = -1L
 
+    init {
+        loadSavedHistory()
+    }
+
+    private fun loadSavedHistory() {
+        try {
+            val f = allTxtFile() ?: return
+            if (!f.exists()) return
+            val fmt = java.text.SimpleDateFormat("yyyy-MM-dd HH:mm:ss", java.util.Locale.US)
+            fmt.timeZone = java.util.TimeZone.getTimeZone("UTC")
+            val pattern = Regex("""^(\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}) \| (\d+\.\d{3}) MHz \| (\d+) Hz \| ([a-z_]+) \| (.*)$""")
+            val loaded = ArrayList<JttyMessage>()
+            f.forEachLine { line ->
+                val m = pattern.matchEntire(line) ?: return@forEachLine
+                val date = fmt.parse(m.groupValues[1]) ?: return@forEachLine
+                val status = jttyStatusFromLogCode(m.groupValues[4])
+                val dialHz = (m.groupValues[2].toDoubleOrNull() ?: 0.0).times(1_000_000L).toLong()
+                loaded.add(
+                    JttyMessage(
+                        id = -100000L - loaded.size,
+                        utcMillis = date.time,
+                        freqHz = m.groupValues[3].toFloatOrNull() ?: 0f,
+                        snrDb = 0f,
+                        text = m.groupValues[5],
+                        complete = status != JttyMessageStatus.TxInProgress &&
+                            status != JttyMessageStatus.RxInProgress,
+                        isOwnTx = status.name.startsWith("Tx"),
+                        band = com.k1af.ft8af.rigs.BaseRigOperation.getMeterFromFreq(dialHz),
+                        dialFrequencyHz = dialHz,
+                        status = status,
+                    )
+                )
+            }
+            if (loaded.isNotEmpty()) {
+                synchronized(rowsLock) {
+                    rows.addAll(loaded.takeLast(MAX_MESSAGES))
+                    publishLocked()
+                }
+                loggedIds.addAll(loaded.map { it.id })
+            }
+        } catch (_: Exception) {
+        }
+    }
+
     /** Recent own transmissions (text + end time) used to tag loopback decodes. */
     private val recentOwnTx = ArrayList<Pair<String, Long>>()
+
+    /** Pause/resume RX decoding while our transmitter is active. */
+    fun setTransmitting(transmitting: Boolean) {
+        if (rxPaused.getAndSet(transmitting) == transmitting) return
+        queue.clear()
+        synchronized(receiverLock) {
+            assembler?.clear()
+            receiver?.reset()
+            appliedRxHz = Float.NaN
+            appliedWide = false
+        }
+        epochSet = false
+    }
 
     /** Start the decode thread; safe to call once at app start. */
     fun start() {
@@ -172,6 +232,16 @@ class JttySignalListener @JvmOverloads constructor(
         synchronized(receiverLock) { assembler?.clear() }
     }
 
+    /** Clear the message area and the persisted JTTY_Unicode.txt history. */
+    fun clearMessagesAndHistory() {
+        clearMessages()
+        loggedIds.clear()
+        try {
+            allTxtFile()?.writeText("")
+        } catch (_: Exception) {
+        }
+    }
+
     /**
      * Re-read the search settings (RX offset, wide-band toggle) and push them to the
      * receiver. Cheap when nothing changed; the decode loop also calls this every step so
@@ -199,39 +269,100 @@ class JttySignalListener @JvmOverloads constructor(
      * enabled) and remember it so a loopback decode of our own signal over the next few
      * seconds is tagged as ours rather than shown as another station.
      */
-    fun onOwnTransmission(text: String) {
+    private var activeOwnTxId: Long? = null
+    private var activeOwnTxBand: String = ""
+    private var activeOwnTxDialHz: Long = 0L
+    private var activeOwnTxStart: Long = 0L
+
+    fun onOwnTransmissionStart(text: String) {
+        setTransmitting(true)
+        val now = clock()
+        val id = nextOwnId--
+        activeOwnTxId = id
+        activeOwnTxBand = currentBandLabel()
+        activeOwnTxDialHz = GeneralVariables.band
+        activeOwnTxStart = now
+        if (!GeneralVariables.jttyEchoOwnTx) return
+        val row = JttyMessage(
+            id = id,
+            utcMillis = now,
+            freqHz = GeneralVariables.getBaseFrequency(),
+            snrDb = 0f,
+            text = text.trim(),
+            complete = false,
+            isOwnTx = true,
+            band = activeOwnTxBand,
+            dialFrequencyHz = activeOwnTxDialHz,
+            status = JttyMessageStatus.TxInProgress,
+        )
+        synchronized(rowsLock) {
+            rows.add(row)
+            trimLocked()
+            publishLocked()
+        }
+    }
+
+    fun onOwnTransmission(text: String) = finishOwnTransmission(text, JttyMessageStatus.TxComplete)
+
+    fun onOwnTransmissionAborted(text: String) = finishOwnTransmission(text, JttyMessageStatus.TxAborted)
+
+    private fun finishOwnTransmission(text: String, status: JttyMessageStatus) {
         val now = clock()
         synchronized(recentOwnTx) {
             recentOwnTx.add(text.trim().uppercase() to now)
             while (recentOwnTx.size > 8) recentOwnTx.removeAt(0)
         }
-        appendAllTxt("TX", GeneralVariables.getBaseFrequency(), text, now)
-        if (!GeneralVariables.jttyEchoOwnTx) return
-        val row = JttyMessage(
-            id = nextOwnId--,
-            utcMillis = now,
+        val id = activeOwnTxId ?: nextOwnId--
+        val band = activeOwnTxBand.ifBlank { currentBandLabel() }
+        val dialHz = if (activeOwnTxDialHz > 0L) activeOwnTxDialHz else GeneralVariables.band
+        val start = if (activeOwnTxStart > 0) activeOwnTxStart else now
+        val message = JttyMessage(
+            id = id,
+            utcMillis = start,
             freqHz = GeneralVariables.getBaseFrequency(),
             snrDb = 0f,
             text = text.trim(),
-            complete = true,
+            complete = status == JttyMessageStatus.TxComplete,
             isOwnTx = true,
+            band = band,
+            dialFrequencyHz = dialHz,
+            status = status,
         )
+        appendJttyLog(message)
+        setTransmitting(false)
+        activeOwnTxId = null
+        activeOwnTxBand = ""
+        activeOwnTxDialHz = 0L
+        activeOwnTxStart = 0L
+        if (!GeneralVariables.jttyEchoOwnTx) return
         synchronized(rowsLock) {
-            // The receiver may already have decoded our over while it was on the air
-            // (loopback). If such a row exists, convert it to the TX row instead of
-            // adding a second line for the same transmission.
-            val echo = rows.indexOfLast {
-                !it.isOwnTx && sameOwnText(it.text, text) &&
-                    now - it.utcMillis <= OWN_ROW_WINDOW_MS
-            }
-            if (echo >= 0) {
-                rows[echo] = rows[echo].copy(
-                    text = text.trim(),
+            val idx = rows.indexOfLast { it.id == id }
+            if (idx >= 0) {
+                rows[idx] = rows[idx].copy(
+                    text = message.text,
                     isOwnTx = true,
-                    complete = true,
+                    complete = message.complete,
+                    band = band,
+                    dialFrequencyHz = dialHz,
+                    status = status,
                 )
             } else {
-                rows.add(row)
+                val echo = rows.indexOfLast {
+                    !it.isOwnTx && sameOwnText(it.text, text) &&
+                        now - it.utcMillis <= OWN_ROW_WINDOW_MS
+                }
+                if (echo >= 0) {
+                    rows[echo] = rows[echo].copy(
+                        text = message.text,
+                        isOwnTx = true,
+                        complete = message.complete,
+                        band = band,
+                        dialFrequencyHz = dialHz,
+                        status = status,
+                    )
+                } else {
+                    rows.add(message)
+                }
             }
             trimLocked()
             publishLocked()
@@ -287,6 +418,12 @@ class JttySignalListener @JvmOverloads constructor(
         synchronized(receiverLock) {
             val rx = receiver ?: return
             val asm = assembler ?: return
+            if (rxPaused.get()) {
+                queue.clear()
+                asm.clear()
+                rx.reset()
+                return
+            }
             applySearchSettings()
             var buf = first
             var pending = 0
@@ -318,9 +455,41 @@ class JttySignalListener @JvmOverloads constructor(
 
     private fun sampleToUtc(sample: Long): Long = streamEpochMillis + sample * 1000L / sampleRate
 
+    private fun currentBandLabel(): String =
+        com.k1af.ft8af.rigs.BaseRigOperation.getMeterFromFreq(GeneralVariables.band)
+
+    private fun normalizeBand(band: String): String {
+        val match = Regex("""\(([^)]+)\)""").find(band)
+        return match?.groupValues?.get(1) ?: band.ifBlank { currentBandLabel() }
+    }
+
+    private fun statusFor(message: JttyMessage): JttyMessageStatus {
+        if (message.isOwnTx) {
+            return if (message.complete) JttyMessageStatus.TxComplete
+            else JttyMessageStatus.TxInProgress
+        }
+        if (!message.complete) return JttyMessageStatus.RxInProgress
+        if (message.flushed || message.text.contains("checksum", ignoreCase = true) ||
+            message.text.contains("[校验缺失]") || message.text.contains('\uFFFD')) {
+            return JttyMessageStatus.RxIncomplete
+        }
+        return JttyMessageStatus.RxComplete
+    }
+
     /** Publish a new or extended message row (replacing the row with the same id). */
     private fun onDecodedFrame(message: JttyMessage) {
-        val tagged = if (isOwnLoopback(message)) message.copy(isOwnTx = true) else message
+        val raw = if (isOwnLoopback(message)) message.copy(isOwnTx = true) else message
+        val priorDial = synchronized(rowsLock) {
+            rows.firstOrNull { it.id == raw.id }?.dialFrequencyHz
+        }
+        val dial = priorDial?.takeIf { it > 0L }
+            ?: raw.dialFrequencyHz.takeIf { it > 0L }
+            ?: GeneralVariables.band
+        val tagged = raw.copy(
+            band = com.k1af.ft8af.rigs.BaseRigOperation.getMeterFromFreq(dial),
+            dialFrequencyHz = dial,
+            status = statusFor(raw),
+        )
         var published = true
         synchronized(rowsLock) {
             if (tagged.isOwnTx) {
@@ -364,9 +533,13 @@ class JttySignalListener @JvmOverloads constructor(
                 publishLocked()
             }
         }
-        if (published && tagged.complete) {
+        if (published && !tagged.isOwnTx &&
+            (tagged.status == JttyMessageStatus.RxComplete ||
+                tagged.status == JttyMessageStatus.RxIncomplete) &&
+            loggedIds.add(tagged.id)
+        ) {
             log("JTTY RX: ${tagged.displayLine()}${if (tagged.flushed) " (incomplete)" else ""}")
-            if (!tagged.isOwnTx) appendAllTxt("RX", tagged.freqHz, tagged.text, tagged.utcMillis, tagged.snrDb)
+            appendJttyLog(tagged)
         }
     }
 
@@ -402,14 +575,17 @@ class JttySignalListener @JvmOverloads constructor(
         mutableMessages.postValue(ArrayList(rows))
     }
 
-    private fun appendAllTxt(dir: String, freqHz: Float, text: String, utcMillis: Long, snrDb: Float = 0f) {
+    private fun appendJttyLog(message: JttyMessage) {
         try {
             val f = allTxtFile() ?: return
+            val fmt = java.text.SimpleDateFormat("yyyy-MM-dd HH:mm:ss", java.util.Locale.US)
+            fmt.timeZone = java.util.TimeZone.getTimeZone("UTC")
+            val dialHz = message.dialFrequencyHz.takeIf { it > 0L } ?: GeneralVariables.band
             val line = String.format(
-                java.util.Locale.US, "%s %s %5.0f %s %s\n",
-                UtcTimer.getDatetimeYYYYMMDD_HHMMSS(utcMillis), dir, freqHz,
-                if (dir == "RX") String.format(java.util.Locale.US, "%+3.0f", snrDb) else "   ",
-                text,
+                java.util.Locale.US, "%s | %.3f MHz | %.0f Hz | %s | %s\n",
+                fmt.format(java.util.Date(message.utcMillis)),
+                dialHz / 1_000_000.0,
+                message.freqHz, message.status.logCode, message.text,
             )
             f.appendText(line)
         } catch (_: Exception) {

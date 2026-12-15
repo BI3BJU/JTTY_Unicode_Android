@@ -132,7 +132,7 @@ private fun AboutDialog(onDismiss: () -> Unit) {
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             Text(
-                text = "JTTY Unicode 版本",
+                text = stringResource(R.string.settings_about_title),
                 color = TextPrimary,
                 fontWeight = FontWeight.SemiBold,
                 fontSize = 18.sp,

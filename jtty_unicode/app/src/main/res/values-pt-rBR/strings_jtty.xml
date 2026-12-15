@@ -11,7 +11,7 @@
     <string name="settings_jtty_echo_tx_desc">Mostrar o texto que você envia na janela de recepção, como uma teletipo</string>
     <string name="settings_jtty_wide_search">Decodificar toda a banda passante</string>
     <string name="settings_jtty_wide_search_desc">Imprima todas as estações JTTY entre 300 e 2700 Hz. Off decodifica apenas ao redor da sua frequência RX, o que economiza bateria</string>
-    <string name="operate_title">JTTY</string>
+    <string name="operate_title">JTTY Unicode</string>
     <string name="operate_rx_empty">Ouvindo JTTY… As decodificações são impressas aqui conforme chegam.</string>
     <string name="operate_tx_hint">Digite uma mensagem (máx. 80 caracteres)</string>
     <string name="operate_send">Enviar</string>
@@ -35,4 +35,7 @@
     <string name="operate_sending">Enviando</string>
     <string name="tx_status_idle">Recebendo</string>
     <string name="tx_rx_offset">Deslocamento RX/TX</string>
+    <string name="operate_copy">Copiar</string>
+    <string name="operate_copy_all">Copiar tudo</string>
+    <string name="operate_copied">Copiado</string>
 </resources>

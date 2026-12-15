@@ -85,7 +85,7 @@
     <string name="does_not_support_recording">Il dispositivo Bluetooth non supporta la registrazione</string>
     <string name="bluetooth_headset_mode">Entra in modalità cuffia Bluetooth</string>
     <string name="bluetooth_Headset_mode_cancelled">Esci dalla modalità cuffia Bluetooth</string>
-    <string name="version_info">JTTYAF Ver %s\nKS3CKC\n%s</string>
+    <string name="version_info" formatted="false">JTTYAF Ver %s\nKS3CKC\n%s</string>
     <string name="exit">Esci</string>
     <string name="cancel">Annulla</string>
     <string name="exit_confirmation">Sei sicuro di voler uscire?</string>
@@ -111,7 +111,7 @@
     <string name="target_callsign">Target : %s</string>
     <string name="transmission_sequence">Sequential : %d</string>
     <string name="message_count">Messages(%d)</string>
-    <string name="export_info">Please use the web browser of other devices to export from the background under the same LAN as this device.\nEnter the URL in the browser:\nhttp://%s:%d</string>
+    <string name="export_info" formatted="false">Please use the web browser of other devices to export from the background under the same LAN as this device.\nEnter the URL in the browser:\nhttp://%s:%d</string>
     <string name="minutes">%d Mins</string>
     <string name="freq_syn">Bloccato TX=RX</string>
     <string name="freq_asyn">Tx/Rx Separato</string>
@@ -119,14 +119,14 @@
     <string name="not_concerned_about_CQ">Nessun tracciamento CQ</string>
     <string name="automatic_call_following">Chiamata tracciata automaticamente</string>
     <string name="do_not_call_the_following_callsign">Nessuna chiamata tracciata</string>
-    <string name="message_count_count">Messages(%d/%d)</string>
+    <string name="message_count_count" formatted="false">Messages(%d/%d)</string>
     <string name="average_offset_seconds">Offset Avg : %.2f Sec</string>
     <string name="my_grid">Grid : %s</string>
-    <string name="tracking_receiver">Tracking receiver %s(%s)</string>
-    <string name="calling_receiver">Call receiver %s(%s)</string>
-    <string name="reply_to">Reply %s(%s)</string>
-    <string name="tracking">Tracking %s(%s)</string>
-    <string name="calling">Call %s(%s)</string>
+    <string name="tracking_receiver" formatted="false">Tracking receiver %s(%s)</string>
+    <string name="calling_receiver" formatted="false">Call receiver %s(%s)</string>
+    <string name="reply_to" formatted="false">Reply %s(%s)</string>
+    <string name="tracking" formatted="false">Tracking %s(%s)</string>
+    <string name="calling" formatted="false">Call %s(%s)</string>
     <string name="distance">%.0f km</string>
     <string name="confirmed">Confermato</string>
     <string name="unconfirmed">Non confermato</string>
@@ -171,7 +171,7 @@
     <string name="html_to_the_third_party">Esporta registro (per backup e caricamento del registro su una piattaforma di terzi per conferma)</string>
     <string name="html_from_jtdx_lotw">Esporta registri (usato per backup, caricamento dei registri su una piattaforma di terzi per conferma, sincronizzazione dei registri JTDX e sincronizzazione di LoTW per conferma. Si consiglia di usare i dati ADI di JTDX, LoTW, Log32 e N1mm per la sincronizzazione)</string>
     <string name="html_return">Indietro</string>
-    <string name="html_import_count">There are %d records in the ADI file and %d imported records . The format of %d logs is incorrect .</string>
+    <string name="html_import_count" formatted="false">There are %d records in the ADI file and %d imported records . The format of %d logs is incorrect .</string>
     <string name="html_import_failed">Import failed! %s</string>
     <string name="html_illegal_command">Comando illegale, caricamento fallito!</string>
     <string name="html_callsign">Indicativo</string>
@@ -266,19 +266,19 @@
     <string name="itu_completion_statistics">Statistiche di completamento ITU</string>
     <string name="count_incomplete">Incompleto</string>
     <string name="count_completed">Completato</string>
-    <string name="count_total_itu">Total ITU : %d\nCompleted %d(%.1f%%)</string>
+    <string name="count_total_itu" formatted="false">Total ITU : %d\nCompleted %d(%.1f%%)</string>
     <string name="count_itu_completed_scale">Statistiche ITU</string>
     <string name="count_cqzone_completed">Statistiche Zona CQ</string>
-    <string name="count_total_cqzone">Total CQ Zone : %d \n Completed : %d(%.1f%%)</string>
+    <string name="count_total_cqzone" formatted="false">Total CQ Zone : %d \n Completed : %d(%.1f%%)</string>
     <string name="count_cqzone_proportion">Statistiche Zona CQ</string>
     <string name="dxcc_completion_statistics">Statistiche DXCC</string>
     <string name="continent_completion_statistics">Statistiche dei continenti</string>
-    <string name="count_total_dxcc">Total DXCC : %d \nCompleted : %d(%.1f%%)</string>
+    <string name="count_total_dxcc" formatted="false">Total DXCC : %d \nCompleted : %d(%.1f%%)</string>
     <string name="count_dxcc_proportion">Statistiche DXCC</string>
-    <string name="callsign_info">Callsign:%s\nLocation:%s\nCQ zone:%d\nITU zone:%d\nContinent:%s\nLongitude and latitude:%.2f,%.2f\nTime zone:%.0f\nDxcc prefix:%s</string>
+    <string name="callsign_info" formatted="false">Callsign:%s\nLocation:%s\nCQ zone:%d\nITU zone:%d\nContinent:%s\nLongitude and latitude:%.2f,%.2f\nTime zone:%.0f\nDxcc prefix:%s</string>
     <string name="maximum_distance">Maximum distance\n\n%s</string>
     <string name="minimum_distance">Nearest distance\n\n%s</string>
-    <string name="count_distance_info">Maximum distance:%.0f %s (%s)\nNearest distance:%.0f %s (%s)</string>
+    <string name="count_distance_info" formatted="false">Maximum distance:%.0f %s (%s)\nNearest distance:%.0f %s (%s)</string>
     <string name="distance_statistics">Statistiche delle distanze</string>
     <string name="dxcc_image">dxcc</string>
     <string name="cqzone">zona CQ</string>
@@ -297,7 +297,7 @@
     <string name="xiegu_connect_failed">XieguRadio %s connect failed !</string>
     <string name="init_flex_operation">%s  is initializing the operation .</string>
     <string name="html_max_message_cache">Numero massimo di messaggi memorizzati nella cache</string>
-    <string name="instruction_failed">The instruction %s failed to execute . message : %s</string>
+    <string name="instruction_failed" formatted="false">The instruction %s failed to execute . message : %s</string>
     <string name="instruction_success">The instruction %s was executed successfully .</string>
     <string name="flex_ip_addr">Ip</string>
     <string name="pl_input_flex_ip">Si prega di inserire l\'indirizzo IP</string>
@@ -315,7 +315,7 @@
     <string name="show_password">La password è visibile</string>
     <string name="connect_icom_ip">Connect ICom Radio %s …</string>
     <string name="connect_xiegu_ip">Connect XIEGU Radio %s …</string>
-    <string name="network_exception">%s : Network transmission exception : %s</string>
+    <string name="network_exception" formatted="false">%s : Network transmission exception : %s</string>
     <string name="login_succeed">Accesso avvenuto con successo!</string>
     <string name="civ_address_ambiguous_hint">CI-V address is 0x%1$02X but the %2$s default is 0x%3$02X. If the rig uses the default, re-select it under Settings › Radio.</string>
     <string name="loging_failed">Accesso fallito, nome utente o password non validi.</string>
@@ -472,7 +472,7 @@
     <string name="xiegu_atu_off">ATU Spento</string>
     <string name="xiegu_band_str">Band : %s</string>
     <string name="alc_low_alert">Attenzione! L\'ALC è troppo basso.</string>
-    <string name="xiegu_meter_info">S.Meter: %.1f dBm\nSWR: %s\nALC: %.1f\nVolt: %.1fV\nTX power: %.1f W\nMax tx power: %.1f\nTX volume:%d%%</string>
+    <string name="xiegu_meter_info" formatted="false">S.Meter: %.1f dBm\nSWR: %s\nALC: %.1f\nVolt: %.1fV\nTX power: %.1f W\nMax tx power: %.1f\nTX volume:%d%%</string>
     <string name="serial_connect_no_access">Impossibile connettersi alla porta seriale, conferma se hai accesso al dispositivo USB!</string>
     <string name="serial_connect_failed">Apertura della porta seriale fallita!</string>
     <string name="serial_no_driver">Impossibile connettersi alla porta seriale, porta seriale non trovata!</string>

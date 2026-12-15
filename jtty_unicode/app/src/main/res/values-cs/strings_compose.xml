@@ -995,4 +995,22 @@
     <string name="car_decodes_action">Dekódování</string>
     <string name="car_decodes_title">Poslední dekódování</string>
     <string name="car_no_decodes">Žádné dešifrování zatím</string>
+    <string name="settings_about_title">JTTY Unicode verze</string>
+    <string name="settings_ip_address">IP adresa</string>
+    <string name="settings_antenna_label">Anténa</string>
+    <string name="settings_antenna_hint">např. EFHW 40-10m</string>
+    <string name="settings_power_label">Výkon (watt)</string>
+    <string name="settings_power_hint">např. 100</string>
+    <plurals name="qso_worked_before_count">
+        <item quantity="one">%1$d QSO</item>
+        <item quantity="few">%1$d QSO</item>
+        <item quantity="many">%1$d QSO</item>
+        <item quantity="other">%1$d QSO</item>
+    </plurals>
+    <plurals name="map_reach_receivers">
+        <item quantity="one">%1$d tě slyšel</item>
+        <item quantity="few">%1$d tě slyšel</item>
+        <item quantity="many">%1$d tě slyšel</item>
+        <item quantity="other">%1$d tě slyšel</item>
+    </plurals>
 </resources>

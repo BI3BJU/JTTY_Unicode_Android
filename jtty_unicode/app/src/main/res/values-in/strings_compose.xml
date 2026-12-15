@@ -252,16 +252,20 @@
     <string name="pota_qso_age_just_now">baru saja</string>
     <plurals name="pota_qso_age_seconds">
         <item quantity="other">%d dtk lalu</item>
-    </plurals>
+        <item quantity="one">%ds yang lalu</item>
+</plurals>
     <plurals name="pota_qso_age_minutes">
         <item quantity="other">%d mnt lalu</item>
-    </plurals>
+        <item quantity="one">%dm yang lalu</item>
+</plurals>
     <plurals name="pota_qso_age_hours">
         <item quantity="other">%d jam lalu</item>
-    </plurals>
+        <item quantity="one">%dh yang lalu</item>
+</plurals>
     <plurals name="pota_qso_age_days">
         <item quantity="other">%d hari lalu</item>
-    </plurals>
+        <item quantity="one">� yang lalu</item>
+</plurals>
     <string name="pota_qso_time_show_utc">Tampilkan waktu UTC</string>
     <string name="pota_start_activation">Mulai aktivasi</string>
     <string name="pota_park_reference_label">Referensi taman (mis. K-1234)</string>
@@ -983,4 +987,18 @@
     <string name="car_decodes_action">Dekode</string>
     <string name="car_decodes_title">Dekode terbaru</string>
     <string name="car_no_decodes">Belum ada dekode</string>
+    <string name="settings_about_title">Versi JTTY Unicode</string>
+    <string name="settings_ip_address">Alamat IP</string>
+    <string name="settings_antenna_label">Antenna</string>
+    <string name="settings_antenna_hint">mis. EFHW 40-10m</string>
+    <string name="settings_power_label">Daya (watt)</string>
+    <string name="settings_power_hint">mis. 100</string>
+    <plurals name="qso_worked_before_count">
+        <item quantity="other">%1$d QSO</item>
+        <item quantity="one">%1$d QSO</item>
+</plurals>
+    <plurals name="map_reach_receivers">
+        <item quantity="other">%1$d mendengarmu</item>
+        <item quantity="one">%1$d mendengarmu</item>
+</plurals>
 </resources>

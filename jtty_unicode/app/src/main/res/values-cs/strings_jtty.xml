@@ -11,7 +11,7 @@
     <string name="settings_jtty_echo_tx_desc">Zobrazit text, který odesíláte, v přijímacím okně, jako teletype</string>
     <string name="settings_jtty_wide_search">Dekódovat celou šířku pásma</string>
     <string name="settings_jtty_wide_search_desc">Vytiskněte všechny JTTY stanice mezi 300 a 2700 Hz. Off dekóduje pouze kolem vaší RX frekvence, což šetří baterii</string>
-    <string name="operate_title">JTTY</string>
+    <string name="operate_title">JTTY Unicode</string>
     <string name="operate_rx_empty">Poslouchám JTTY… Dekódy se tisknou zde, jak přicházejí.</string>
     <string name="operate_tx_hint">Napište zprávu (max. 80 znaků)</string>
     <string name="operate_send">Odeslat</string>
@@ -35,4 +35,17 @@
     <string name="operate_sending">Odesílání</string>
     <string name="tx_status_idle">Příjem</string>
     <string name="tx_rx_offset">RX/TX posun</string>
+    <string name="operate_copy">Kopírovat</string>
+    <string name="operate_copy_all">Kopírovat vše</string>
+    <string name="operate_copied">Zkopírováno</string>
+    <string name="operate_col_utc">UTC</string>
+    <string name="operate_col_band">Pásmo</string>
+    <string name="operate_col_freq">Frekvence</string>
+    <string name="operate_col_status">Stav</string>
+    <string name="operate_status_tx_in_progress">Tx probíhá</string>
+    <string name="operate_status_tx_complete">Tx dokončeno</string>
+    <string name="operate_status_tx_aborted">Tx přerušeno</string>
+    <string name="operate_status_rx_in_progress">Rx probíhá</string>
+    <string name="operate_status_rx_complete">Rx dokončeno</string>
+    <string name="operate_status_rx_incomplete">Rx neúplné</string>
 </resources>

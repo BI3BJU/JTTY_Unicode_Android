@@ -11,7 +11,7 @@
     <string name="settings_jtty_echo_tx_desc">Toon de tekst die je verstuurt in het ontvangvenster, zoals een telex</string>
     <string name="settings_jtty_wide_search">Decodeer de hele passband</string>
     <string name="settings_jtty_wide_search_desc">Print elk JTTY station tussen 300 en 2700 Hz. Uit decodes alleen rond je RX-frequentie, wat batterij bespaart</string>
-    <string name="operate_title">JTTY</string>
+    <string name="operate_title">JTTY Unicode</string>
     <string name="operate_rx_empty">Luisteren naar JTTY… Decodes worden hier afgedrukt zodra ze binnenkomen.</string>
     <string name="operate_tx_hint">Typ een bericht (maximaal 80 tekens)</string>
     <string name="operate_send">Verstuur</string>
@@ -35,4 +35,17 @@
     <string name="operate_sending">Verzenden</string>
     <string name="tx_status_idle">Ontvangen</string>
     <string name="tx_rx_offset">RX/TX-offset</string>
+    <string name="operate_copy">Kopiëren</string>
+    <string name="operate_copy_all">Alles kopiëren</string>
+    <string name="operate_copied">Gekopieerd</string>
+    <string name="operate_col_utc">UTC</string>
+    <string name="operate_col_band">Band</string>
+    <string name="operate_col_freq">Frequentie</string>
+    <string name="operate_col_status">Status</string>
+    <string name="operate_status_tx_in_progress">Tx bezig</string>
+    <string name="operate_status_tx_complete">Tx voltooid</string>
+    <string name="operate_status_tx_aborted">Tx afgebroken</string>
+    <string name="operate_status_rx_in_progress">Rx bezig</string>
+    <string name="operate_status_rx_complete">Rx voltooid</string>
+    <string name="operate_status_rx_incomplete">Rx onvolledig</string>
 </resources>

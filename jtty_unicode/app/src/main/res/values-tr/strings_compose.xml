@@ -976,4 +976,18 @@
     <string name="car_decodes_action">Çözümler</string>
     <string name="car_decodes_title">Son çözümler</string>
     <string name="car_no_decodes">Henüz çözüm yok</string>
+    <string name="settings_about_title">JTTY Unicode sürümü</string>
+    <string name="settings_ip_address">IP Adresi</string>
+    <string name="settings_antenna_label">Anten</string>
+    <string name="settings_antenna_hint">ör. EFHW 40-10m</string>
+    <string name="settings_power_label">Güç (watt)</string>
+    <string name="settings_power_hint">ör. 100</string>
+    <plurals name="qso_worked_before_count">
+        <item quantity="one">%1$d QSO</item>
+        <item quantity="other">%1$d QSOs</item>
+    </plurals>
+    <plurals name="map_reach_receivers">
+        <item quantity="one">%1$d seni duydu</item>
+        <item quantity="other">%1$d seni duydu</item>
+    </plurals>
 </resources>

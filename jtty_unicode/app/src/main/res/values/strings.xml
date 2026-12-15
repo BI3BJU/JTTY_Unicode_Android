@@ -1,4 +1,4 @@
-<resources>
+﻿<resources>
     <string name="app_name">JTTY Unicode</string>
     <string name="nav_menu_title_call_list">Content</string>
     <string name="nav_menu_title_decode_list">Decode</string>
@@ -10,7 +10,7 @@
 
     <string name="run_decode">Start decoding</string>
     <string name="db">dB</string>
-    <string name="dt">Δt</string>
+    <string name="dt">螖t</string>
     <string name="locate">Position</string>
     <string name="message">Message</string>
     <string name="freq">Freq</string>
@@ -23,13 +23,13 @@
     <string name="pl_mycall">Please enter callsign</string>
     <string name="headGrid">Grid square</string>
     <string name="pl_grid">Please enter Maidenhead grid</string>
-    <string name="decoding">Decoding…</string>
+    <string name="decoding">Decoding鈥?</string>
     <string name="send">TX</string>
     <string name="check">Check</string>
     <string name="sendFreq">TX Freq</string>
     <string name="sendDefaultFreq">Audio freq</string>
     <string name="pl_sendFreq">Audio freq range 0~2900</string>
-    <string name="transmitting">TX …</string>
+    <string name="transmitting">TX 鈥?</string>
     <string name="synFrequency">Lockd TX=RX</string>
     <string name="spectrum">Spectrum</string>
     <string name="pl_trans_delay">Tx delay time (MS)</string>
@@ -37,7 +37,7 @@
 
     <string name="timeOffset">Time offset</string>
     <string name="help">Help</string>
-    <string name="scroll_down">▾</string>
+    <string name="scroll_down">鈻?</string>
     <string name="about_me">About JTTYAF 261113</string>
 
     <string name="connectMode">Control</string>
@@ -82,38 +82,38 @@
     <string name="pl_select_bluetooth">Please select an available Bluetooth device</string>
     <string name="bluetooth_set">Bluetooth Settings</string>
     <string name="spp_device">Bluetooth spp device</string>
-    <string name="headset_device">Bluetooth headset</string>>
-    <string name="disconnect_rig">The rig connection is broken</string>>
-    <string name="connected_rig">Rig connection succeeded.</string>>
-    <string name="current_frequency">Current frequency :%s</string>>
-    <string name="radio_communication_error">Communication error with rig：%s</string>>
-    <string name="does_not_support_recording">Bluetooth device does not support recording</string>>
-    <string name="bluetooth_headset_mode">Enter Bluetooth headset mode</string>>
-    <string name="bluetooth_Headset_mode_cancelled">Exit Bluetooth headset mode</string>>
+    <string name="headset_device">Bluetooth headset</string>
+    <string name="disconnect_rig">The rig connection is broken</string>
+    <string name="connected_rig">Rig connection succeeded.</string>
+    <string name="current_frequency">Current frequency :%s</string>
+    <string name="radio_communication_error">Communication error with rig锛?s</string>
+    <string name="does_not_support_recording">Bluetooth device does not support recording</string>
+    <string name="bluetooth_headset_mode">Enter Bluetooth headset mode</string>
+    <string name="bluetooth_Headset_mode_cancelled">Exit Bluetooth headset mode</string>
 
-    <string name="version_info">JTTYAF Ver %s\nKS3CKC\n%s</string>>
+    <string name="version_info" formatted="false">JTTYAF Ver %s\nKS3CKC\n%s</string>
 
 
-    <string name="exit">Exit</string>>
-    <string name="cancel">Cancel</string>>
-    <string name="exit_confirmation">Are you sure you want to exit ?</string>>
+    <string name="exit">Exit</string>
+    <string name="cancel">Cancel</string>
+    <string name="exit_confirmation">Are you sure you want to exit ?</string>
 
     <!--   FT8Message-->
-    <string name="std_msg">Std Msg</string>>
-    <string name="none_std_msg">NonStd Call</string>>
-    <string name="free_text">Free Text</string>>
-    <string name="dXpedition">DXpedition</string>>
-    <string name="field_day">Field Day</string>>
-    <string name="telemetry">Telemetry</string>>
-    <string name="rtty_ru_msg">RTTY RU</string>>
+    <string name="std_msg">Std Msg</string>
+    <string name="none_std_msg">NonStd Call</string>
+    <string name="free_text">Free Text</string>
+    <string name="dXpedition">DXpedition</string>
+    <string name="field_day">Field Day</string>
+    <string name="telemetry">Telemetry</string>
+    <string name="rtty_ru_msg">RTTY RU</string>
 
 
     <!--   Settings bar-->
-    <string name="offset_time_sec">%.1f Secs</string>>
+    <string name="offset_time_sec">%.1f Secs</string>
 
     <!--   Spectrum chart-->
-    <string name="decoding_takes_milliseconds">Decoded : %d ms</string>>
-    <string name="sound_frequency_is_set_to">The sound frequency is %d Hz</string>>
+    <string name="decoding_takes_milliseconds">Decoded : %d ms</string>
+    <string name="sound_frequency_is_set_to">The sound frequency is %d Hz</string>
     <string name="de_noise">DeNoise</string>
     <string name="raw_spectrum_data">Original</string>
     <string name="markMessage">Show Msg</string>
@@ -135,7 +135,7 @@
     <string name="message_count">Messages(%d)</string>
 
     <!--   Log export bar-->
-    <string name="export_info">Please use the web browser of other devices to export from the background under the same LAN as this device.\nEnter the URL in the browser:\nhttp://%s:%d</string>
+    <string name="export_info" formatted="false">Please use the web browser of other devices to export from the background under the same LAN as this device.\nEnter the URL in the browser:\nhttp://%s:%d</string>
     <!--   TX watchdog-->
     <string name="minutes">%d Mins</string>
 
@@ -148,16 +148,16 @@
     <string name="do_not_call_the_following_callsign">No call tracked</string>
 
     <!--   Decode bar-->
-    <string name="message_count_count">Messages(%d/%d)</string>
+    <string name="message_count_count" formatted="false">Messages(%d/%d)</string>
     <string name="average_offset_seconds">Offset Avg : %.2f Sec</string>
     <string name="my_grid">Grid : %s</string>
 
     <!--   Decode list-->
-    <string name="tracking_receiver">Tracking receiver %s(%s)</string>
-    <string name="calling_receiver">Call receiver %s(%s)</string>
-    <string name="reply_to">Reply %s(%s)</string>
-    <string name="tracking">Tracking %s(%s)</string>
-    <string name="calling">Call %s(%s)</string>
+    <string name="tracking_receiver" formatted="false">Tracking receiver %s(%s)</string>
+    <string name="calling_receiver" formatted="false">Call receiver %s(%s)</string>
+    <string name="reply_to" formatted="false">Reply %s(%s)</string>
+    <string name="tracking" formatted="false">Tracking %s(%s)</string>
+    <string name="calling" formatted="false">Call %s(%s)</string>
 
     <!--   Grid distance calculation-->
     <string name="distance">%.0f km</string>
@@ -214,7 +214,7 @@
     <string name="html_return">Return</string>
 
 
-    <string name="html_import_count">There are %d records in the ADI file and %d imported records . The format of %d logs is incorrect .</string>
+    <string name="html_import_count" formatted="false">There are %d records in the ADI file and %d imported records . The format of %d logs is incorrect .</string>
     <string name="html_import_failed">Import failed! %s</string>
     <string name="html_illegal_command">Illegal command, upload failed!</string>
     <string name="html_callsign">Callsign</string>
@@ -287,7 +287,7 @@
     <string name="adjust_call_target">Adjust call target : %s</string>
     <string name="use_wspr2_error">The currently used frequency %s is the frequency used by wspr-2. It is prohibited to transmit FT8 signals!</string>
     <string name="none">None</string>
-    <string name="connect_bluetooth_spp">Connecting Bluetooth serial port %s …</string>
+    <string name="connect_bluetooth_spp">Connecting Bluetooth serial port %s 鈥?</string>
     <string name="bluetooth_is_connected">Bluetooth device %s is connected.</string>
     <string name="bluetooth_is_diconnected">Bluetooth device %s disconnected.</string>
     <string name="sound_source_switched">The sound source has been switched.</string>
@@ -312,19 +312,19 @@
     <string name="itu_completion_statistics">ITU completion statistics</string>
     <string name="count_incomplete">Incomplete</string>
     <string name="count_completed">Completed</string>
-    <string name="count_total_itu">Total ITU : %d\nCompleted %d(%.1f%%)</string>
+    <string name="count_total_itu" formatted="false">Total ITU : %d\nCompleted %d(%.1f%%)</string>
     <string name="count_itu_completed_scale">ITU statistics</string>
     <string name="count_cqzone_completed">CQ Zone Statistics</string>
-    <string name="count_total_cqzone">Total CQ Zone : %d \n Completed : %d(%.1f%%)</string>
+    <string name="count_total_cqzone" formatted="false">Total CQ Zone : %d \n Completed : %d(%.1f%%)</string>
     <string name="count_cqzone_proportion">CQ Zone Statistics</string>
     <string name="dxcc_completion_statistics">DXCC statistics</string>
     <string name="continent_completion_statistics">Continent statistics</string>
-    <string name="count_total_dxcc">Total DXCC : %d \nCompleted : %d(%.1f%%)</string>
+    <string name="count_total_dxcc" formatted="false">Total DXCC : %d \nCompleted : %d(%.1f%%)</string>
     <string name="count_dxcc_proportion">DXCC statistics</string>
-    <string name="callsign_info">Callsign:%s\nLocation:%s\nCQ zone:%d\nITU zone:%d\nContinent:%s\nLongitude and latitude:%.2f,%.2f\nTime zone:%.0f\nDxcc prefix:%s</string>
+    <string name="callsign_info" formatted="false">Callsign:%s\nLocation:%s\nCQ zone:%d\nITU zone:%d\nContinent:%s\nLongitude and latitude:%.2f,%.2f\nTime zone:%.0f\nDxcc prefix:%s</string>
     <string name="maximum_distance">Maximum distance\n\n%s</string>
     <string name="minimum_distance">Nearest distance\n\n%s</string>
-    <string name="count_distance_info">Maximum distance:%.0f %s (%s)\nNearest distance:%.0f %s (%s)</string>
+    <string name="count_distance_info" formatted="false">Maximum distance:%.0f %s (%s)\nNearest distance:%.0f %s (%s)</string>
     <string name="distance_statistics">Distance statistics</string>
     <string name="dxcc_image">dxcc</string>
     <string name="cqzone">cq zone</string>
@@ -343,12 +343,12 @@
     <string name="xiegu_connect_failed">XieguRadio %s connect failed !</string>
     <string name="init_flex_operation">%s  is initializing the operation .</string>
     <string name="html_max_message_cache">Maximum number of cached messages</string>
-    <string name="instruction_failed">The instruction %s failed to execute . message : %s</string>
+    <string name="instruction_failed" formatted="false">The instruction %s failed to execute . message : %s</string>
     <string name="instruction_success">The instruction %s was executed successfully .</string>
     <string name="flex_ip_addr">Ip</string>
     <string name="pl_input_flex_ip">Please input ip address</string>
     <string name="connect_flex">Connect FlexRadio</string>
-    <string name="connect_flex_ip">Connect FlexRadio %s …</string>
+    <string name="connect_flex_ip">Connect FlexRadio %s 鈥?</string>
     <string name="get_new_version">Get the latest version</string>
     <string name="login_icom_help">Login to the ICom</string>
     <string name="pl_input_icom_port">Control Port(UDP)</string>
@@ -359,11 +359,11 @@
     <string name="pl_icom_password">Please enter password</string>
     <string name="icom_login_button">Login</string>
     <string name="show_password">Password is visibility</string>
-    <string name="connect_icom_ip">Connect ICom Radio %s …</string>
-    <string name="connect_xiegu_ip">Connect XIEGU Radio %s …</string>
-    <string name="network_exception">%s : Network transmission exception : %s</string>
+    <string name="connect_icom_ip">Connect ICom Radio %s 鈥?</string>
+    <string name="connect_xiegu_ip">Connect XIEGU Radio %s 鈥?</string>
+    <string name="network_exception" formatted="false">%s : Network transmission exception : %s</string>
     <string name="login_succeed">Login succeeded !</string>
-    <string name="civ_address_ambiguous_hint">CI-V address is 0x%1$02X but the %2$s default is 0x%3$02X. If the rig uses the default, re-select it under Settings › Radio.</string>
+    <string name="civ_address_ambiguous_hint">CI-V address is 0x%1$02X but the %2$s default is 0x%3$02X. If the rig uses the default, re-select it under Settings 鈥?Radio.</string>
     <string name="loging_failed">Login failed, invalid user name or password.</string>
     <string name="data_stream">Data stream</string>
     <string name="control_stream">Control stream</string>
@@ -421,7 +421,7 @@
     <string name="flex_logo_text">FlexRadio</string>
     <string name="map_location_image">Locate in map</string>
     <string name="log_menu_location">Location</string>
-    <string name="tracker_query_qso_info">Querying QSO data…</string>
+    <string name="tracker_query_qso_info">Querying QSO data鈥?</string>
     <string name="html_callsign_grid_total">Total : %d</string>
     <string name="html_message_page_count">Page count : %d</string>
     <string name="html_message_page_size">Page size :</string>
@@ -519,7 +519,7 @@
     <string name="xiegu_atu_off">ATU Off</string>
     <string name="xiegu_band_str">Band : %s</string>
     <string name="alc_low_alert">Warning ! ALC is too low .</string>
-    <string name="xiegu_meter_info">S.Meter: %.1f dBm\nSWR: %s\nALC: %.1f\nVolt: %.1fV\nTX power: %.1f W\nMax tx power: %.1f\nTX volume:%d%%</string>
+    <string name="xiegu_meter_info" formatted="false">S.Meter: %.1f dBm\nSWR: %s\nALC: %.1f\nVolt: %.1fV\nTX power: %.1f W\nMax tx power: %.1f\nTX volume:%d%%</string>
     <string name="serial_connect_no_access">Unable to connect to the serial port, please confirm if you have access to the USB device!</string>
     <string name="serial_connect_failed">Serial port opening failed !</string>
     <string name="serial_no_driver">Unable to connect to serial port, serial port not found!</string>
@@ -536,14 +536,14 @@
     <string name="tcp_connect_closed">The network connection has been disconnected.</string>
     <string name="share_logs">Share logs</string>
     <string name="config_clear_share_data">Delete cache files</string>
-    <string name="preparing_log_data">Preparing log data…</string>
+    <string name="preparing_log_data">Preparing log data鈥?</string>
     <string name="total_logs">There are a total of %d logs.</string>
     <string name="get_log_no">%d logs have been downloaded.</string>
     <string name="write_file_error">Error occurred while writing file: %s</string>
     <string name="import_share_failed">Importing log data failed! %s</string>
-    <string name="preparing_import_logs">Preparing to import logs…</string>
+    <string name="preparing_import_logs">Preparing to import logs鈥?</string>
     <string name="share_logs_been_read">%d logs have been read in.</string>
-    <string name="share_import_log_data">Importing log data…</string>
+    <string name="share_import_log_data">Importing log data鈥?</string>
     <string name="cloudlog_settings">Cloudlog Settings</string>
     <string name="config_enable_cloudlog">Enable Cloudlog sync</string>
     <string name="cloudlog_addr">Server address</string>
@@ -553,7 +553,7 @@
     <string name="cloudlog_help">cloudlog_en.txt</string>
     <string name="pass">Pass!</string>
     <string name="fail">Fail!</string>
-    <string name="testing">Testing…</string>
+    <string name="testing">Testing鈥?</string>
     <string name="test">Test</string>
     <string name="qrz_settings">QRZ.com Settings</string>
     <string name="qrz_api_key">API KEY</string>

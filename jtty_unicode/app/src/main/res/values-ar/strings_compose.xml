@@ -1003,4 +1003,26 @@
     <string name="car_decodes_action">فك الترميزات</string>
     <string name="car_decodes_title">فك الترميزات الأخيرة</string>
     <string name="car_no_decodes">لا توجد عمليات فك حتى الآن</string>
+    <string name="settings_about_title">إصدار JTTY يونيكود</string>
+    <string name="settings_ip_address">عنوان IP</string>
+    <string name="settings_antenna_label">الهوائي</string>
+    <string name="settings_antenna_hint">مثال: EFHW 40-10م</string>
+    <string name="settings_power_label">الطاقة (واط)</string>
+    <string name="settings_power_hint">مثال: 100</string>
+    <plurals name="qso_worked_before_count">
+        <item quantity="zero">%1$d اتصال</item>
+        <item quantity="one">%1$d اتصال</item>
+        <item quantity="two">%1$d اتصال</item>
+        <item quantity="few">%1$d اتصال</item>
+        <item quantity="many">%1$d اتصال</item>
+        <item quantity="other">%1$d اتصال</item>
+    </plurals>
+    <plurals name="map_reach_receivers">
+        <item quantity="zero">%1$d سمعك</item>
+        <item quantity="one">%1$d سمعك</item>
+        <item quantity="two">%1$d سمعك</item>
+        <item quantity="few">%1$d سمعك</item>
+        <item quantity="many">%1$d سمعك</item>
+        <item quantity="other">%1$d سمعك</item>
+    </plurals>
 </resources>

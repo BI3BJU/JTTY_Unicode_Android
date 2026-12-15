@@ -984,4 +984,22 @@
     <string name="car_decodes_action">Декодує</string>
     <string name="car_decodes_title">Останні декодування</string>
     <string name="car_no_decodes">Декодувань ще немає</string>
+    <string name="settings_about_title">JTTY Unicode версія</string>
+    <string name="settings_ip_address">IP-адреса</string>
+    <string name="settings_antenna_label">Антена</string>
+    <string name="settings_antenna_hint">наприклад EFHW 40-10м</string>
+    <string name="settings_power_label">Потужність (ват)</string>
+    <string name="settings_power_hint">наприклад 100</string>
+    <plurals name="qso_worked_before_count">
+        <item quantity="one">%1$d QSO</item>
+        <item quantity="few">%1$d QSO</item>
+        <item quantity="many">%1$d QSO</item>
+        <item quantity="other">%1$d QSO</item>
+    </plurals>
+    <plurals name="map_reach_receivers">
+        <item quantity="one">%1$d почув тебе</item>
+        <item quantity="few">%1$d почув тебе</item>
+        <item quantity="many">%1$d почув тебе</item>
+        <item quantity="other">%1$d почув тебе</item>
+    </plurals>
 </resources>

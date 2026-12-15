@@ -1,5 +1,10 @@
 package radio.ks3ckc.jttyaf.ui.operate
 
+import android.content.ClipData
+import android.content.ClipboardManager
+import android.content.Context
+import android.view.View
+import android.widget.PopupMenu
 import android.widget.Toast
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
@@ -15,6 +20,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -41,12 +47,15 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.viewinterop.AndroidView
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -58,6 +67,7 @@ import com.k1af.ft8af.log.QSLRecord
 import com.k1af.ft8af.timer.UtcTimer
 import radio.ks3ckc.jttyaf.jtty.JttyMacros
 import radio.ks3ckc.jttyaf.jtty.JttyMessage
+import radio.ks3ckc.jttyaf.jtty.JttyMessageStatus
 import radio.ks3ckc.jttyaf.jtty.JttyTransmitter
 import radio.ks3ckc.jttyaf.theme.*
 import radio.ks3ckc.jttyaf.ui.components.GlassCard
@@ -201,24 +211,14 @@ fun OperateScreen(mainViewModel: MainViewModel) {
     }
 
     Column(modifier = Modifier.fillMaxSize().background(BgApp)) {
-        TopBar(title = stringResource(R.string.operate_title)) {
-            Text(
-                text = stringResource(R.string.operate_clear),
-                color = TextMuted,
-                fontSize = 12.sp,
-                fontWeight = FontWeight.SemiBold,
-                modifier = Modifier
-                    .clip(RoundedCornerShape(6.dp))
-                    .clickable { mainViewModel.clearDecodes() }
-                    .padding(horizontal = 8.dp, vertical = 4.dp),
-            )
-        }
+        TopBar(title = stringResource(R.string.operate_title))
 
         // ---- Receive text ----
         ReceivePane(
             messages = messages,
             myCall = myCall,
             onPickCall = { dxCall = it },
+            onClear = { mainViewModel.clearJttyHistory() },
             modifier = Modifier.weight(1f).fillMaxWidth(),
         )
 
@@ -324,9 +324,41 @@ private fun ReceivePane(
     messages: List<JttyMessage>,
     myCall: String,
     onPickCall: (String) -> Unit,
+    onClear: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val listState = rememberLazyListState()
+    val context = LocalContext.current
+    val anchorView = LocalView.current
+    val clipboard = remember(context) {
+        context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
+    }
+    var activeMenu by remember { mutableStateOf<PopupMenu?>(null) }
+    fun showCopyMenu(message: JttyMessage, anchor: View?) {
+        activeMenu?.dismiss()
+        val menu = PopupMenu(context, anchor ?: anchorView)
+        menu.menu.add(0, 1, 0, context.getString(R.string.operate_copy))
+        menu.menu.add(0, 2, 1, context.getString(R.string.operate_copy_all))
+        menu.menu.add(0, 3, 2, context.getString(R.string.operate_clear))
+        menu.setOnMenuItemClickListener { item ->
+            when (item.itemId) {
+                1, 2 -> {
+                    val text = if (item.itemId == 1) {
+                        message.text
+                    } else {
+                        messages.joinToString("\n") { it.text }
+                    }
+                    clipboard.setPrimaryClip(ClipData.newPlainText("JTTY Unicode", text))
+                    Toast.makeText(context, R.string.operate_copied, Toast.LENGTH_SHORT).show()
+                }
+                3 -> onClear()
+            }
+            true
+        }
+        menu.setOnDismissListener { activeMenu = null }
+        activeMenu = menu
+        menu.show()
+    }
     // Follow the tail unless the operator has scrolled up to read history.
     val atBottom by remember {
         derivedStateOf {
@@ -341,82 +373,111 @@ private fun ReceivePane(
         }
     }
 
-    Box(modifier = modifier.background(BgApp)) {
-        if (messages.isEmpty()) {
-            Text(
-                text = stringResource(R.string.operate_rx_empty),
-                color = TextFaint,
-                fontSize = 13.sp,
-                modifier = Modifier.align(Alignment.Center).padding(24.dp),
-            )
-        }
-        LazyColumn(
-            state = listState,
-            modifier = Modifier.fillMaxSize(),
-            contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 12.dp, vertical = 6.dp),
-        ) {
-            items(messages, key = { it.id }) { m ->
-                ReceiveRow(
-                    message = m,
-                    myCall = myCall,
-                    onPickCall = onPickCall,
+    Column(modifier = modifier.background(BgApp)) {
+        Box(modifier = Modifier.fillMaxWidth().weight(1f)) {
+            if (messages.isEmpty()) {
+                Text(
+                    text = stringResource(R.string.operate_rx_empty),
+                    color = TextFaint,
+                    fontSize = 13.sp,
+                    modifier = Modifier.align(Alignment.Center).padding(24.dp),
                 )
+            }
+            LazyColumn(
+                state = listState,
+                modifier = Modifier.fillMaxSize(),
+                contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 12.dp, vertical = 6.dp),
+            ) {
+                items(messages, key = { it.id }) { m ->
+                    ReceiveRow(
+                        message = m,
+                        myCall = myCall,
+                        onPickCall = onPickCall,
+                        onLongClick = { showCopyMenu(m, it) },
+                    )
+                }
             }
         }
     }
 }
 
-/** A single received line: `HH:MM:SS  1500  -12  TEXT`, tappable to pick the DX call. */
 @Composable
-internal fun ReceiveRow(message: JttyMessage, myCall: String, onPickCall: (String) -> Unit) {
-    val t = message.utcMillis / 1000
-    val clock = String.format(Locale.US, "%02d:%02d:%02d", (t / 3600) % 24, (t % 3600) / 60, t % 60)
+private fun JttyMessageStatus.label(): String = stringResource(
+    when (this) {
+        JttyMessageStatus.TxInProgress -> R.string.operate_status_tx_in_progress
+        JttyMessageStatus.TxComplete -> R.string.operate_status_tx_complete
+        JttyMessageStatus.TxAborted -> R.string.operate_status_tx_aborted
+        JttyMessageStatus.RxInProgress -> R.string.operate_status_rx_in_progress
+        JttyMessageStatus.RxComplete -> R.string.operate_status_rx_complete
+        JttyMessageStatus.RxIncomplete -> R.string.operate_status_rx_incomplete
+    }
+)
+
+/** A single history entry, two lines: metadata and message text. */
+@OptIn(ExperimentalFoundationApi::class)
+@Composable
+internal fun ReceiveRow(
+    message: JttyMessage,
+    myCall: String,
+    onPickCall: (String) -> Unit,
+    onLongClick: (View?) -> Unit = {},
+) {
+    var rowAnchor by remember { mutableStateOf<View?>(null) }
+    val dateFormat = java.text.SimpleDateFormat("yyyy-MM-dd HH:mm:ss", Locale.US).apply {
+        timeZone = java.util.TimeZone.getTimeZone("UTC")
+    }
+    val dateTime = dateFormat.format(java.util.Date(message.utcMillis))
+    val dialHz = message.dialFrequencyHz.takeIf { it > 0L } ?: GeneralVariables.band
+    val statusText = message.status.label()
+    val metaText = String.format(
+        Locale.US, "%s | %.3f MHz | %.0f Hz | %s",
+        dateTime, dialHz / 1_000_000.0, message.freqHz, statusText,
+    )
     val mentionsMe = myCall.isNotBlank() && message.text.uppercase(Locale.US).split(' ').contains(myCall.uppercase(Locale.US))
     val textColor = when {
-        message.isOwnTx -> Accent
         mentionsMe -> Target
         message.text.startsWith("CQ ") -> StatusCq
         else -> TextPrimary
     }
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .clickable { JttyMessage.otherCallsignIn(message.text, myCall)?.let(onPickCall) }
-            .padding(vertical = 3.dp),
-        verticalAlignment = Alignment.Top,
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
-    ) {
-        Text(
-            text = clock,
-            color = TextFaint,
-            fontFamily = GeistMonoFamily,
-            fontSize = 11.sp,
-        )
-        Text(
-            text = String.format(Locale.US, "%4.0f", message.freqHz),
-            color = TextMuted,
-            fontFamily = GeistMonoFamily,
-            fontSize = 11.sp,
-        )
-        Text(
-            text = if (message.isOwnTx) stringResource(R.string.operate_own_tx)
-            else String.format(Locale.US, "%+3.0f", message.snrDb),
-            color = if (message.isOwnTx) Accent else TextMuted,
-            fontFamily = GeistMonoFamily,
-            fontSize = 11.sp,
-        )
-        Text(
-            text = buildString {
-                append(message.text)
-                if (message.flushed) append(" ").append(stringResource(R.string.operate_incomplete))
-                else if (!message.complete) append(" …")
+    val endAligned = message.isOwnTx
+    val textAlign = if (endAligned) TextAlign.End else TextAlign.Start
+    Box(modifier = Modifier.fillMaxWidth()) {
+        AndroidView(
+            factory = { ctx ->
+                View(ctx).also { rowAnchor = it }
             },
-            color = textColor,
-            fontFamily = GeistMonoFamily,
-            fontSize = 13.sp,
-            fontWeight = if (mentionsMe) FontWeight.Bold else FontWeight.Normal,
-            modifier = Modifier.weight(1f),
+            modifier = Modifier.size(1.dp),
         )
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .combinedClickable(
+                    onClick = {
+                        JttyMessage.otherCallsignIn(message.text, myCall)?.let(onPickCall)
+                    },
+                    onLongClick = { onLongClick(rowAnchor) },
+                )
+                .padding(vertical = 4.dp),
+            horizontalAlignment = if (endAligned) Alignment.End else Alignment.Start,
+        ) {
+            Text(
+                text = metaText,
+                color = TextFaint,
+                fontFamily = GeistMonoFamily,
+                fontSize = 10.sp,
+                textAlign = textAlign,
+                modifier = Modifier.fillMaxWidth(),
+            )
+            Text(
+                text = message.text,
+                color = textColor,
+                fontFamily = GeistMonoFamily,
+                fontSize = 13.sp,
+                fontWeight = if (mentionsMe) FontWeight.Bold else FontWeight.Normal,
+                textAlign = textAlign,
+                modifier = Modifier.fillMaxWidth(),
+            )
+        }
     }
 }
 

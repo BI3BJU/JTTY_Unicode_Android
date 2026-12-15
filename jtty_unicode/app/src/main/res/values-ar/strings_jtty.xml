@@ -11,7 +11,7 @@
     <string name="settings_jtty_echo_tx_desc">عرض النص الذي ترسله في نافذة الاستقبال، مثل الآلة الكاتبة عن بُعد</string>
     <string name="settings_jtty_wide_search">فك تشفير كامل نطاق التمرير</string>
     <string name="settings_jtty_wide_search_desc">اطبع كل محطة JTTY بين 300 و 2700 هرتز. إيقاف يفك التشفير فقط حول تردد الاستقبال الخاص بك، مما يوفر البطارية</string>
-    <string name="operate_title">JTTY</string>
+    <string name="operate_title">JTTY Unicode</string>
     <string name="operate_rx_empty">الاستماع إلى JTTY… تظهر الأكواد هنا عند وصولها.</string>
     <string name="operate_tx_hint">اكتب رسالة (بحد أقصى 80 حرفًا)</string>
     <string name="operate_send">إرسال</string>
@@ -35,4 +35,17 @@
     <string name="operate_sending">جارٍ الإرسال</string>
     <string name="tx_status_idle">جارٍ الاستلام</string>
     <string name="tx_rx_offset">إزاحة الاستقبال/الإرسال</string>
+    <string name="operate_copy">نسخ</string>
+    <string name="operate_copy_all">انسخ الكل</string>
+    <string name="operate_copied">تم النسخ</string>
+    <string name="operate_col_utc">UTC</string>
+    <string name="operate_col_band">الحزمة</string>
+    <string name="operate_col_freq">التردد</string>
+    <string name="operate_col_status">الحالة</string>
+    <string name="operate_status_tx_in_progress">الإرسال جارٍ</string>
+    <string name="operate_status_tx_complete">اكتمل الإرسال</string>
+    <string name="operate_status_tx_aborted">أُوقف الإرسال</string>
+    <string name="operate_status_rx_in_progress">الاستقبال جارٍ</string>
+    <string name="operate_status_rx_complete">اكتمل الاستقبال</string>
+    <string name="operate_status_rx_incomplete">الاستقبال ناقص</string>
 </resources>

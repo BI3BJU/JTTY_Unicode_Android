@@ -1,4 +1,4 @@
-<resources>
+﻿<resources>
     <string name="app_name">JTTY Unicode</string>
     <string name="nav_menu_title_call_list">内容</string>
     <string name="nav_menu_title_decode_list">解码</string>
@@ -38,7 +38,7 @@
     <string name="timeOffset">时间偏移</string>
     <string name="help">帮助</string>
     <string name="scroll_down">▾</string>
-    <string name="about_me">关于 JTTY Unicode 261208</string>
+    <string name="about_me">关于 JTTY Unicode 261122</string>
 
     <string name="connectMode">控制方式</string>
     <string name="VOX">VOX</string>
@@ -76,38 +76,38 @@
     <string name="pl_select_bluetooth">请选择可用的 Bluetooth 设备</string>
     <string name="bluetooth_set">Bluetooth 设置</string>
     <string name="spp_device">Bluetooth SPP 设备</string>
-    <string name="headset_device">Bluetooth 耳机</string>>
-    <string name="disconnect_rig">电台连接已断开</string>>
-    <string name="connected_rig">电台连接成功。</string>>
-    <string name="current_frequency">当前频率：%s</string>>
-    <string name="radio_communication_error">与电台通信出错：%s</string>>
-    <string name="does_not_support_recording">Bluetooth 设备不支持录音</string>>
-    <string name="bluetooth_headset_mode">进入 Bluetooth 耳机模式</string>>
-    <string name="bluetooth_Headset_mode_cancelled">退出 Bluetooth 耳机模式</string>>
+    <string name="headset_device">Bluetooth 耳机</string>
+    <string name="disconnect_rig">电台连接已断开</string>
+    <string name="connected_rig">电台连接成功。</string>
+    <string name="current_frequency">当前频率：%s</string>
+    <string name="radio_communication_error">与电台通信出错：%s</string>
+    <string name="does_not_support_recording">Bluetooth 设备不支持录音</string>
+    <string name="bluetooth_headset_mode">进入 Bluetooth 耳机模式</string>
+    <string name="bluetooth_Headset_mode_cancelled">退出 Bluetooth 耳机模式</string>
 
-    <string name="version_info">JTTYAF Ver %s\nKS3CKC\n%s</string>>
+    <string name="version_info" formatted="false">JTTYAF Ver %s\nKS3CKC\n%s</string>
 
 
-    <string name="exit">退出</string>>
-    <string name="cancel">取消</string>>
-    <string name="exit_confirmation">确定要退出吗？</string>>
+    <string name="exit">退出</string>
+    <string name="cancel">取消</string>
+    <string name="exit_confirmation">确定要退出吗？</string>
 
     <!--   FT8Message-->
-    <string name="std_msg">标准消息</string>>
-    <string name="none_std_msg">非标准呼号</string>>
-    <string name="free_text">自由文本</string>>
-    <string name="dXpedition">远征 DXpedition</string>>
-    <string name="field_day">现场日 Field Day</string>>
-    <string name="telemetry">遥测</string>>
-    <string name="rtty_ru_msg">RTTY RU</string>>
+    <string name="std_msg">标准消息</string>
+    <string name="none_std_msg">非标准呼号</string>
+    <string name="free_text">自由文本</string>
+    <string name="dXpedition">远征 DXpedition</string>
+    <string name="field_day">现场日 Field Day</string>
+    <string name="telemetry">遥测</string>
+    <string name="rtty_ru_msg">RTTY RU</string>
 
 
     <!--   Settings bar-->
-    <string name="offset_time_sec">%.1f 秒</string>>
+    <string name="offset_time_sec">%.1f 秒</string>
 
     <!--   Spectrum chart-->
-    <string name="decoding_takes_milliseconds">解码耗时：%d 毫秒</string>>
-    <string name="sound_frequency_is_set_to">音频频率已设为 %d Hz</string>>
+    <string name="decoding_takes_milliseconds">解码耗时：%d 毫秒</string>
+    <string name="sound_frequency_is_set_to">音频频率已设为 %d Hz</string>
     <string name="de_noise">降噪</string>
     <string name="raw_spectrum_data">原始数据</string>
     <string name="markMessage">显示消息</string>
@@ -129,7 +129,7 @@
     <string name="message_count">消息(%d)</string>
 
     <!--   Log export bar-->
-    <string name="export_info">请在同一局域网下使用其他设备的浏览器进行导出。\n在浏览器中输入网址：\nhttp://%s:%d</string>
+    <string name="export_info" formatted="false">请在同一局域网下使用其他设备的浏览器进行导出。\n在浏览器中输入网址：\nhttp://%s:%d</string>
     <!--   TX watchdog-->
     <string name="minutes">%d 分钟</string>
 
@@ -142,16 +142,16 @@
     <string name="do_not_call_the_following_callsign">未启用呼叫跟踪</string>
 
     <!--   Decode bar-->
-    <string name="message_count_count">消息(%d/%d)</string>
+    <string name="message_count_count" formatted="false">消息(%d/%d)</string>
     <string name="average_offset_seconds">平均偏移：%.2f 秒</string>
     <string name="my_grid">网格：%s</string>
 
     <!--   Decode list-->
-    <string name="tracking_receiver">跟踪接收方 %s(%s)</string>
-    <string name="calling_receiver">呼叫接收方 %s(%s)</string>
-    <string name="reply_to">回复 %s(%s)</string>
-    <string name="tracking">跟踪 %s(%s)</string>
-    <string name="calling">呼叫 %s(%s)</string>
+    <string name="tracking_receiver" formatted="false">跟踪接收方 %s(%s)</string>
+    <string name="calling_receiver" formatted="false">呼叫接收方 %s(%s)</string>
+    <string name="reply_to" formatted="false">回复 %s(%s)</string>
+    <string name="tracking" formatted="false">跟踪 %s(%s)</string>
+    <string name="calling" formatted="false">呼叫 %s(%s)</string>
 
     <!--   Grid distance calculation-->
     <string name="distance">%.0f 公里</string>
@@ -208,7 +208,7 @@
     <string name="html_return">返回</string>
 
 
-    <string name="html_import_count">ADI 文件中共有 %d 条记录，已导入 %d 条。%d 条日志格式不正确。</string>
+    <string name="html_import_count" formatted="false">ADI 文件中共有 %d 条记录，已导入 %d 条。%d 条日志格式不正确。</string>
     <string name="html_import_failed">导入失败！%s</string>
     <string name="html_illegal_command">非法命令，上传失败！</string>
     <string name="html_callsign">呼号</string>
@@ -306,18 +306,18 @@
     <string name="itu_completion_statistics">ITU 完成统计</string>
     <string name="count_incomplete">未完成</string>
     <string name="count_completed">已完成</string>
-    <string name="count_total_itu">ITU 区总数：%d\n已完成 %d(%.1f%%)</string>
+    <string name="count_total_itu" formatted="false">ITU 区总数：%d\n已完成 %d(%.1f%%)</string>
     <string name="count_itu_completed_scale">ITU 统计</string>
     <string name="count_cqzone_completed">CQ 区统计</string>
-    <string name="count_total_cqzone">CQ 区总数：%d \n 已完成：%d(%.1f%%)</string>
+    <string name="count_total_cqzone" formatted="false">CQ 区总数：%d \n 已完成：%d(%.1f%%)</string>
     <string name="count_cqzone_proportion">CQ 区统计</string>
     <string name="dxcc_completion_statistics">DXCC 统计</string>
-    <string name="count_total_dxcc">DXCC 总数：%d \n已完成：%d(%.1f%%)</string>
+    <string name="count_total_dxcc" formatted="false">DXCC 总数：%d \n已完成：%d(%.1f%%)</string>
     <string name="count_dxcc_proportion">DXCC 统计</string>
-    <string name="callsign_info">呼号：%s\n地点：%s\nCQ 区：%d\nITU 区：%d\n洲：%s\n经纬度：%.2f,%.2f\n时区：%.0f\nDXCC 前缀：%s</string>
+    <string name="callsign_info" formatted="false">呼号：%s\n地点：%s\nCQ 区：%d\nITU 区：%d\n洲：%s\n经纬度：%.2f,%.2f\n时区：%.0f\nDXCC 前缀：%s</string>
     <string name="maximum_distance">最远距离\n\n%s</string>
     <string name="minimum_distance">最近距离\n\n%s</string>
-    <string name="count_distance_info">最远距离：%.0f %s (%s)\n最近距离：%.0f %s (%s)</string>
+    <string name="count_distance_info" formatted="false">最远距离：%.0f %s (%s)\n最近距离：%.0f %s (%s)</string>
     <string name="distance_statistics">距离统计</string>
     <string name="dxcc_image">DXCC</string>
     <string name="cqzone">CQ Zone</string>
@@ -336,7 +336,7 @@
     <string name="xiegu_connect_failed">XIEGU %s 连接失败！</string>
     <string name="init_flex_operation">%s 正在初始化操作。</string>
     <string name="html_max_message_cache">最大缓存消息数</string>
-    <string name="instruction_failed">指令 %s 执行失败。消息：%s</string>
+    <string name="instruction_failed" formatted="false">指令 %s 执行失败。消息：%s</string>
     <string name="instruction_success">指令 %s 已成功执行。</string>
     <string name="flex_ip_addr">IP</string>
     <string name="pl_input_flex_ip">请输入 IP 地址</string>
@@ -354,7 +354,7 @@
     <string name="show_password">显示密码</string>
     <string name="connect_icom_ip">正在连接 ICom 电台 %s …</string>
     <string name="connect_xiegu_ip">正在连接 XIEGU 电台 %s …</string>
-    <string name="network_exception">%s：网络传输异常：%s</string>
+    <string name="network_exception" formatted="false">%s：网络传输异常：%s</string>
     <string name="login_succeed">登录成功！</string>
     <string name="loging_failed">登录失败，用户名或密码无效。</string>
     <string name="data_stream">数据流</string>
@@ -511,7 +511,7 @@
     <string name="xiegu_atu_off">ATU 关闭</string>
     <string name="xiegu_band_str">波段：%s</string>
     <string name="alc_low_alert">警告！ALC 过低。</string>
-    <string name="xiegu_meter_info">S.Meter: %.1f dBm\nSWR: %s\nALC: %.1f\nVolt: %.1fV\nTX power: %.1f W\nMax tx power: %.1f\nTX volume:%d%%</string>
+    <string name="xiegu_meter_info" formatted="false">S.Meter: %.1f dBm\nSWR: %s\nALC: %.1f\nVolt: %.1fV\nTX power: %.1f W\nMax tx power: %.1f\nTX volume:%d%%</string>
     <string name="serial_connect_no_access">无法连接串口，请确认是否拥有 USB 设备的访问权限！</string>
     <string name="serial_connect_failed">串口打开失败！</string>
     <string name="serial_no_driver">无法连接串口，未找到串口！</string>

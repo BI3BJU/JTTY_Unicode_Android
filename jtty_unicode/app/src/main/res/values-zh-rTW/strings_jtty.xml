@@ -11,7 +11,7 @@
     <string name="settings_jtty_echo_tx_desc">在接收視窗中顯示你傳送的文字，就像電傳打字機一樣</string>
     <string name="settings_jtty_wide_search">解碼整個通道</string>
     <string name="settings_jtty_wide_search_desc">列印所有位於 300 到 2700 赫茲之間的 JTTY 站。關閉時僅解碼你接收頻率附近的訊號，可節省電池</string>
-    <string name="operate_title">JTTY</string>
+    <string name="operate_title">JTTY Unicode</string>
     <string name="operate_rx_empty">正在偵聽 JTTY… 解碼訊息將在此顯示。</string>
     <string name="operate_tx_hint">輸入訊息（最多 80 個字元）</string>
     <string name="operate_send">傳送</string>
@@ -35,4 +35,17 @@
     <string name="operate_sending">發送中</string>
     <string name="tx_status_idle">接收中</string>
     <string name="tx_rx_offset">收發偏移</string>
+    <string name="operate_copy">複製</string>
+    <string name="operate_copy_all">全部複製</string>
+    <string name="operate_copied">已複製</string>
+    <string name="operate_col_utc">UTC</string>
+    <string name="operate_col_band">頻段</string>
+    <string name="operate_col_freq">頻率</string>
+    <string name="operate_col_status">狀態</string>
+    <string name="operate_status_tx_in_progress">發射中</string>
+    <string name="operate_status_tx_complete">發射完畢</string>
+    <string name="operate_status_tx_aborted">發射中止</string>
+    <string name="operate_status_rx_in_progress">接收中</string>
+    <string name="operate_status_rx_complete">接收完整</string>
+    <string name="operate_status_rx_incomplete">接收欠缺</string>
 </resources>

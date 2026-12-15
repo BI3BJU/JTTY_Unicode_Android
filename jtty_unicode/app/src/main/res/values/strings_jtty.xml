@@ -18,7 +18,20 @@
     <string name="settings_jtty_wide_search_desc">Print every JTTY station between 300 and 2700 Hz. Off decodes only around your RX frequency, which saves battery</string>
 
     <!-- Operate screen -->
-    <string name="operate_title">JTTY</string>
+    <string name="operate_title">JTTY Unicode</string>
+    <string name="operate_col_utc">UTC</string>
+    <string name="operate_col_band">Band</string>
+    <string name="operate_col_freq">Freq</string>
+    <string name="operate_col_status">Status</string>
+    <string name="operate_status_tx_in_progress">Tx in progress</string>
+    <string name="operate_status_tx_complete">Tx complete</string>
+    <string name="operate_status_tx_aborted">Tx aborted</string>
+    <string name="operate_status_rx_in_progress">Rx in progress</string>
+    <string name="operate_status_rx_complete">Rx complete</string>
+    <string name="operate_status_rx_incomplete">Rx incomplete</string>
+    <string name="operate_copy">Copy</string>
+    <string name="operate_copy_all">Copy all</string>
+    <string name="operate_copied">Copied</string>
     <string name="operate_rx_empty">Listening for JTTY… Decodes print here as they arrive.</string>
     <string name="operate_tx_hint">Type a message (max 80 chars)</string>
     <string name="operate_send">Send</string>
