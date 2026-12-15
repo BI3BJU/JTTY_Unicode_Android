@@ -3,6 +3,12 @@
 
 # JTTY Unicode
 
+[![Version](https://img.shields.io/badge/VERSION-0.1.0.261215-blue?style=for-the-badge)](https://github.com/BI3BJU/JTTY_Unicode_Android)
+[![Platform](https://img.shields.io/badge/PLATFORM-ANDROID-3DDC84?style=for-the-badge)](https://github.com/BI3BJU/JTTY_Unicode_Android)
+[![License](https://img.shields.io/badge/LICENSE-MIT-yellow?style=for-the-badge)](https://github.com/BI3BJU/JTTY_Unicode_Android/blob/main/LICENSE)
+[![Release](https://img.shields.io/badge/RELEASE-0.1.0.261215-blue?style=for-the-badge)](https://github.com/BI3BJU/JTTY_Unicode_Android/releases)
+[![Download](https://img.shields.io/badge/DOWNLOAD-APK-success?style=for-the-badge)](https://github.com/BI3BJU/JTTY_Unicode_Android/releases)
+
 **JTTY on Android — keyboard-to-keyboard QSOs with full Unicode text.**
 
 JTTY is the keyboard digital mode introduced in WSJT-X 3.2: a 4-tone GFSK signal
