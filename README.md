@@ -21,6 +21,113 @@ JTTY Unicode brings it to Android and extends it with **Unicode text transmissio
 non-ASCII text while remaining compatible with the native JTTY grammar. It is built on
 [JTTYAF](https://github.com/patrickrb/JTTYAF), the Android JTTY client.
 
+## JTTY Unicode extension frame format
+
+JTTY Unicode extension frames use the native JTTY physical layer: 1.888-second
+frames, a 13-symbol synchronization sequence, 4-GFSK modulation, a 12-bit frame
+CRC, and a tail-biting convolutional code (TBCC, rate 1/2, K=10). Native JTTY
+messages remain unchanged.
+
+### Frame payload
+
+| Bits | Width | Meaning |
+|---|---:|---|
+| 1–32 | 32 | Four message, padding, or CRC bytes, most-significant bit first |
+| 33 | 1 | Extension-frame marker: `1` |
+| 34 | 1 | End-of-message (EOM) bit: `1` on the final frame only |
+
+Bit 1 is the first transmitted bit. Bits 1–32 contain four bytes in order:
+
+- byte 1: bits 1–8;
+- byte 2: bits 9–16;
+- byte 3: bits 17–24;
+- byte 4: bits 25–32.
+
+Each byte is sent most-significant bit first.
+
+In native JTTY, bit 33 is the reserved-zero bit; an extension frame sets it to
+`1`. The 12-bit frame CRC is appended to the 34-bit payload, forming 46 bits;
+the TBCC then encodes those 46 bits into 92 coded bits. Each frame's 12-bit
+frame CRC independently protects that frame's 34-bit payload.
+
+### Message framing
+
+An N-byte UTF-8 message uses:
+
+```text
+F = ceil((N + 1) / 4) frames
+```
+
+The frame count is:
+
+```text
+1 <= F <= 16
+```
+
+The message length is limited to:
+
+```text
+N <= 63 bytes
+```
+
+The F frames provide `F × 4` bytes:
+
+- bytes 1 through N contain the UTF-8 message;
+- bytes N+1 through `F × 4 − 1` contain `0x20` padding;
+- the final byte, `F × 4`, contains the CRC-8.
+
+Every frame therefore carries four bytes; the final frame consists of three
+message or padding bytes followed by one CRC-8 byte.
+
+### CRC-8
+
+The CRC-8 covers all message and padding bytes from byte 1 through byte
+`F × 4 − 1`; the CRC-8 byte itself is not included.
+
+Parameters:
+
+- polynomial: `0x07`
+- initial value: `0x00`
+- bit order: MSB first
+- final XOR: none
+
+The 12-bit frame CRC and TBCC protect the 34-bit payload of each individual
+frame; the CRC-8 protects the complete message across frames.
+
+### Format selection
+
+Pure ASCII text that can be represented by the native JTTY source alphabet uses
+native JTTY frames; other text uses JTTY Unicode extension frames.
+
+### Example
+
+Text:
+
+```text
+你好
+```
+
+Its UTF-8 bytes are:
+
+```text
+E4 BD A0 E5 A5 BD
+```
+
+With `N=6`, the frame count is:
+
+```text
+F = ceil((6 + 1) / 4) = 2
+```
+
+The two frames are:
+
+```text
+Frame 1: E4 BD A0 E5
+Frame 2: A5 BD 20 <CRC-8>
+```
+
+The EOM bit is `1` in frame 2.
+
 ---
 
 ## Features
