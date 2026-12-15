@@ -1,4 +1,4 @@
-![JTTY Unicode](logo.png)
+![](logo.png)
 ![](main.jpg)
 
 # JTTY Unicode
