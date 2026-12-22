@@ -3,10 +3,10 @@
 
 # JTTY Unicode
 
-[![Version](https://img.shields.io/badge/VERSION-0.1.0.261215-blue?style=for-the-badge)](https://github.com/BI3BJU/JTTY_Unicode_Android)
+[![Version](https://img.shields.io/badge/VERSION-0.1.0.261222-blue?style=for-the-badge)](https://github.com/BI3BJU/JTTY_Unicode_Android)
 [![Platform](https://img.shields.io/badge/PLATFORM-ANDROID-3DDC84?style=for-the-badge)](https://github.com/BI3BJU/JTTY_Unicode_Android)
 [![License](https://img.shields.io/badge/LICENSE-MIT-yellow?style=for-the-badge)](https://github.com/BI3BJU/JTTY_Unicode_Android/blob/main/LICENSE)
-[![Release](https://img.shields.io/badge/RELEASE-0.1.0.261215-blue?style=for-the-badge)](https://github.com/BI3BJU/JTTY_Unicode_Android/releases)
+[![Release](https://img.shields.io/badge/RELEASE-0.1.0.261222-blue?style=for-the-badge)](https://github.com/BI3BJU/JTTY_Unicode_Android/releases)
 [![Download](https://img.shields.io/badge/DOWNLOAD-APK-success?style=for-the-badge)](https://github.com/BI3BJU/JTTY_Unicode_Android/releases)
 
 **JTTY on Android — keyboard-to-keyboard QSOs with full Unicode text.**
@@ -197,10 +197,10 @@ protocol and decode each other directly:
 - The Android whole-passband decoder (300–2700 Hz) and the Windows wideband search
   decode the signal without forcing the Rx frequency marker onto the sender's
   audio offset.
-- Verified with **Android 0.1.0.261215** and **Windows 3.2.0-rc1.261222**.
+- Verified with **Android 0.1.0.261222** and **Windows 3.2.0-rc1.261222**.
 
 For Unicode text, both ends need a build with the Unicode extension
-(Android 0.1.0.261215+ / Windows 3.2.0-rc1.261222+). Native JTTY remains
+(Android 0.1.0.261222+ / Windows 3.2.0-rc1.261222+). Native JTTY remains
 compatible with unmodified WSJT-X 3.2.
 
 ---
@@ -246,7 +246,7 @@ gradlew.bat installDebug
 
 Current release:
 
-- **Version:** `0.1.0.261215`
+- **Version:** `0.1.0.261222`
 - **Application ID:** `com.bi3bju.jtty_unicdoe`
 - **Display name:** JTTY Unicode
 - **Minimum Android:** 8.0 (API 24)
