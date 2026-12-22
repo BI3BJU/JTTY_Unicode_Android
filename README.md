@@ -197,10 +197,10 @@ protocol and decode each other directly:
 - The Android whole-passband decoder (300–2700 Hz) and the Windows wideband search
   decode the signal without forcing the Rx frequency marker onto the sender's
   audio offset.
-- Verified with **Android 0.1.0.261215** and **Windows 3.2.0-rc1.261215**.
+- Verified with **Android 0.1.0.261215** and **Windows 3.2.0-rc1.261222**.
 
 For Unicode text, both ends need a build with the Unicode extension
-(Android 0.1.0.261215+ / Windows 3.2.0-rc1.261215+). Native JTTY remains
+(Android 0.1.0.261215+ / Windows 3.2.0-rc1.261222+). Native JTTY remains
 compatible with unmodified WSJT-X 3.2.
 
 ---
